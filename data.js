@@ -1,85 +1,85 @@
-// Barraca data: 5 barraques de marger in Mallorca
-// Coordinates are approximate real locations in the Serra de Tramuntana area
+// Barraca data: 5 barraques de pedra en sec del Sector 3 - La Guíxola
+// Dades reals extretes de https://sites.google.com/view/laguixola/barraques/sector-3
 
 const barraques = [
   {
     id: 1,
-    name: "Barraca de sa Font Coberta",
-    lat: 39.7835,
-    lng: 2.7165,
-    toleranceMeters: 150,
-    question: "Quin material s'utilitza per construir una barraca de marger tradicional a Mallorca?",
+    name: "Barraca Camí de l'Enric",
+    lat: 41.65497,
+    lng: 1.73896,
+    toleranceMeters: 100,
+    question: "Quina forma té la Barraca Camí de l'Enric?",
     options: [
-      "Fusta d'olivera i palla",
-      "Pedra calcària en sec, sense mortar",
-      "Fang mesclat amb palla",
-      "Maons i mortar de calç"
+      "Quadrada",
+      "Circular",
+      "El·líptica",
+      "Rectangular"
     ],
     correctOption: 1,
-    infoUrl: "https://ca.wikipedia.org/wiki/Barraca_de_marger"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.grjfycxm13oq"
   },
   {
     id: 2,
-    name: "Barraca de son Sureda",
-    lat: 39.6505,
-    lng: 2.5170,
-    toleranceMeters: 150,
-    question: "Quina era la funció principal de les barraques de marge per als pagesos mallorquins?",
+    name: "Barraca de Can Roca",
+    lat: 41.65718,
+    lng: 1.74883,
+    toleranceMeters: 100,
+    question: "A quina alçada es troba la Barraca de Can Roca?",
     options: [
-      "Habitatge permanent del pagesos",
-      "Refugi temporal durant les feines del camp",
-      "Magatzem d'eines agrícoles",
-      "Lloc de reunió del poble"
+      "358 metres",
+      "394 metres",
+      "408 metres",
+      "417 metres"
     ],
     correctOption: 1,
-    infoUrl: "https://ca.wikipedia.org/wiki/Marge_(pedra_en_sec)"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.qji470pi0kiv"
   },
   {
     id: 3,
-    name: "Barraca des Bous",
-    lat: 39.6830,
-    lng: 2.6670,
-    toleranceMeters: 150,
-    question: "Quin nom rep la tècnica de construcció amb pedra sense mortar?",
+    name: "Barraca del Mussara",
+    lat: 41.659527,
+    lng: 1.737032,
+    toleranceMeters: 100,
+    question: "Quin element hi ha a l'interior de la Barraca del Mussara?",
     options: [
-      "Maçoneria",
-      "Pedra en sec",
-      "Cantería",
-      "Opus caementicium"
+      "Un cocó",
+      "Una llar de foc",
+      "Una fornícula",
+      "Un pou"
     ],
-    correctOption: 1,
-    infoUrl: "https://ca.wikipedia.org/wiki/Pedra_en_sec"
+    correctOption: 2,
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.pu2gxavy8bf1"
   },
   {
     id: 4,
-    name: "Barraca de ses Rotes",
-    lat: 39.5500,
-    lng: 2.9165,
-    toleranceMeters: 150,
-    question: "Com s'anomena l'estructura interior de la barraca que permet als margers descansar?",
+    name: "Barraca Codorniu 1",
+    lat: 41.659682,
+    lng: 1.739478,
+    toleranceMeters: 100,
+    question: "Cap a on està orientada la porta de la Barraca Codorniu 1?",
     options: [
-      "La llar de foc",
-      "El llit de pedra",
-      "L'alloca",
-      "El coval"
+      "Al nord",
+      "Al sud",
+      "A l'est",
+      "A l'oest"
     ],
     correctOption: 3,
-    infoUrl: "https://www.mallorcaweb.net/marges/"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.q6prstut30r9"
   },
   {
     id: 5,
-    name: "Barraca de son Torrella",
-    lat: 39.6335,
-    lng: 2.7330,
-    toleranceMeters: 150,
-    question: "Quina declaració va rebre la Serra de Tramuntana de la UNESCO el 2011?",
+    name: "Barraca del Trenca Xic",
+    lat: 41.665914,
+    lng: 1.767964,
+    toleranceMeters: 100,
+    question: "Qui va construir la Barraca del Trenca Xic i quan?",
     options: [
-      "Reserva de la Biosfera",
-      "Patrimoni Mundial com a Paisatge Cultural",
-      "Patrimoni Immaterial de la Humanitat",
-      "Lloc d'Interès Geològic"
+      "Pere Miralda el 1945",
+      "Jaume Sellarés el 1927",
+      "Antoni Roca el 1910",
+      "Miquel Barceló el 1935"
     ],
     correctOption: 1,
-    infoUrl: "https://whc.unesco.org/en/list/1371/"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.duyfg4f4yi3f"
   }
 ];
