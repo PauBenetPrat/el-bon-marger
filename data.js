@@ -1,9 +1,10 @@
 // Barraca data: 5 barraques de pedra en sec del Sector 3 - La Guíxola
 // Dades reals extretes de https://sites.google.com/view/laguixola/barraques/sector-3
+// Imatges: posa les fotos a images/XXM.jpg (ex: images/01M.jpg)
 
 const barraques = [
   {
-    id: 1,
+    id: "01M",
     name: "Barraca Camí de l'Enric",
     lat: 41.65497,
     lng: 1.73896,
@@ -19,7 +20,7 @@ const barraques = [
     infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.grjfycxm13oq"
   },
   {
-    id: 2,
+    id: "03M",
     name: "Barraca de Can Roca",
     lat: 41.65718,
     lng: 1.74883,
@@ -35,7 +36,7 @@ const barraques = [
     infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.qji470pi0kiv"
   },
   {
-    id: 3,
+    id: "08M",
     name: "Barraca del Mussara",
     lat: 41.659527,
     lng: 1.737032,
@@ -51,7 +52,7 @@ const barraques = [
     infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.pu2gxavy8bf1"
   },
   {
-    id: 4,
+    id: "09M",
     name: "Barraca Codorniu 1",
     lat: 41.659682,
     lng: 1.739478,
@@ -67,7 +68,7 @@ const barraques = [
     infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.q6prstut30r9"
   },
   {
-    id: 5,
+    id: "30M",
     name: "Barraca del Trenca Xic",
     lat: 41.665914,
     lng: 1.767964,

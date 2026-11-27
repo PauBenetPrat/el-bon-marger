@@ -102,6 +102,15 @@ body {
   margin-bottom: 16px;
 }
 
+.barraca-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  background: var(--color-bg);
+}
+
 .card h2 {
   font-size: 1.3rem;
   color: var(--color-primary);

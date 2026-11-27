@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Sky -->
+  <rect width="400" height="300" fill="#e8dcc8"/>
+  
+  <!-- Ground -->
+  <rect y="200" width="400" height="100" fill="#8B7355"/>
+  <ellipse cx="200" cy="200" rx="220" ry="30" fill="#7A6548"/>
+  
+  <!-- Barraca body - circular stone structure -->
+  <ellipse cx="200" cy="200" rx="100" ry="25" fill="#6B5B4A"/>
+  <path d="M100 200 Q100 120 200 100 Q300 120 300 200" fill="#8B7D6B"/>
+  
+  <!-- Stone texture lines -->
+  <path d="M110 190 Q200 185 290 190" stroke="#7A6B5A" stroke-width="1.5" fill="none"/>
+  <path d="M105 175 Q200 170 295 175" stroke="#7A6B5A" stroke-width="1.5" fill="none"/>
+  <path d="M110 160 Q200 155 290 160" stroke="#7A6B5A" stroke-width="1.5" fill="none"/>
+  <path d="M120 145 Q200 140 280 145" stroke="#7A6B5A" stroke-width="1.5" fill="none"/>
+  <path d="M135 130 Q200 125 265 130" stroke="#7A6B5A" stroke-width="1.5" fill="none"/>
+  <path d="M155 118 Q200 114 245 118" stroke="#7A6B5A" stroke-width="1.5" fill="none"/>
+  
+  <!-- Dome top stones -->
+  <path d="M175 108 Q200 100 225 108" stroke="#7A6B5A" stroke-width="1.5" fill="none"/>
+  
+  <!-- Vertical stone joints -->
+  <line x1="150" y1="190" x2="152" y2="175" stroke="#7A6B5A" stroke-width="1"/>
+  <line x1="200" y1="195" x2="200" y2="100" stroke="#7A6B5A" stroke-width="1" stroke-dasharray="3,8"/>
+  <line x1="250" y1="190" x2="248" y2="175" stroke="#7A6B5A" stroke-width="1"/>
+  
+  <!-- Door -->
+  <rect x="180" y="160" width="40" height="40" rx="3" fill="#4A3C2E"/>
+  <rect x="183" y="163" width="34" height="37" rx="2" fill="#3A2E22"/>
+  
+  <!-- Door lintel -->
+  <rect x="175" y="155" width="50" height="8" rx="2" fill="#6B5B4A"/>
+  
+  <!-- Capstone on top -->
+  <ellipse cx="200" cy="98" rx="12" ry="5" fill="#7A6B5A"/>
+  
+  <!-- Small vegetation -->
+  <circle cx="85" cy="210" r="4" fill="#5A7A3A"/>
+  <circle cx="320" cy="205" r="5" fill="#5A7A3A"/>
+  <circle cx="60" cy="215" r="3" fill="#4A6A2A"/>
+  
+  <!-- Label -->
+  <text x="200" y="270" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#4A3C2E">Foto de la barraca</text>
+</svg>

@@ -66,6 +66,13 @@
     barraquesVisited++;
     updateProgress();
 
+    // Set barraca image with fallback
+    const goToImage = document.getElementById("go-to-image");
+    const imagePath = `images/${barraca.id}.jpg`;
+    goToImage.onerror = function () { this.src = "images/placeholder.svg"; };
+    goToImage.src = imagePath;
+    goToImage.alt = barraca.name;
+
     document.getElementById("go-to-title").textContent =
       `Ves a la ${barraca.name}`;
     document.getElementById("go-to-description").textContent =
@@ -228,6 +235,13 @@
   // ---- Screen: Question ----
   function showQuestion() {
     const barraca = barraques[currentBarracaIndex];
+
+    // Set barraca image with fallback
+    const questionImage = document.getElementById("question-image");
+    const imagePath = `images/${barraca.id}.jpg`;
+    questionImage.onerror = function () { this.src = "images/placeholder.svg"; };
+    questionImage.src = imagePath;
+    questionImage.alt = barraca.name;
 
     document.getElementById("question-title").textContent = barraca.question;
 

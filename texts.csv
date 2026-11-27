@@ -1,0 +1,59 @@
+id,text
+start.title,Benvingut/da!
+start.description,"""El Bon Marger"" és un joc que et porta a descobrir 5 barraques de pedra en sec del Sector 3 de La Guíxola. A cada barraca hauràs de verificar la teva ubicació i respondre una pregunta sobre les característiques reals de cadascuna."
+start.note,Necessitaràs activar la localització del teu dispositiu per jugar. Les barraques es troben entre l'Església sud i Ca l'Esteve. Porta calçat còmode!
+start.button,Començar
+goto.title,Ves a la {barraca_name}
+goto.description,Barraca {id} de 5. Ves fins a la ubicació i prem "He arribat".
+goto.info_link,ℹ️ + info sobre aquesta barraca
+goto.button_arrived,He arribat
+goto.button_end,Finalitzar joc
+goto.button_revalidate,📍 Revalidar ubicació
+goto.button_continue,Continuar →
+validate.loading,Comprovant la teva ubicació...
+validate.success,✅ Ets a la barraca! Has arribat correctament.
+validate.distance,Distància: ~{distance}m
+validate.warning,⚠️ Sembla que no ets exactament a la barraca.
+validate.warning_detail,Ets a ~{distance}m de la ubicació (marge: {tolerance}m). Estàs segur que hi ets?
+validate.error,📍 No hem pogut verificar la teva ubicació.
+validate.error_fallback,Assegura't d'activar la localització al teu dispositiu.
+validate.unsupported,📍 El teu navegador no suporta geolocalització.
+question.title,Pregunta
+question.button_answer,Respondre
+question.button_end,Finalitzar joc
+results.title,Enhorabona! 🎉
+results.subtitle,Has acabat el joc d'El Bon Marger!
+results.score_label,Puntuació final
+results.answers_label,Respostes correctes
+results.completion_label,Barraques visitades
+results.locations_label,Ubicacions OK
+results.review_title,Resum de respostes fallades
+results.all_correct,🎉 Totes les respostes correctes!
+results.wrong_answer,✗ La teva resposta: {user_answer}
+results.correct_answer,✓ Resposta correcta: {correct_answer}
+results.button_restart,Tornar a jugar
+barraca_1.question,Quina forma té la Barraca Camí de l'Enric?
+barraca_1.option_1,Quadrada
+barraca_1.option_2,Circular
+barraca_1.option_3,El·líptica
+barraca_1.option_4,Rectangular
+barraca_2.question,A quina alçada es troba la Barraca de Can Roca?
+barraca_2.option_1,358 metres
+barraca_2.option_2,394 metres
+barraca_2.option_3,408 metres
+barraca_2.option_4,417 metres
+barraca_3.question,Quin element hi ha a l'interior de la Barraca del Mussara?
+barraca_3.option_1,Un cocó
+barraca_3.option_2,Una llar de foc
+barraca_3.option_3,Una fornícula
+barraca_3.option_4,Un pou
+barraca_4.question,Cap a on està orientada la porta de la Barraca Codorniu 1?
+barraca_4.option_1,Al nord
+barraca_4.option_2,Al sud
+barraca_4.option_3,A l'est
+barraca_4.option_4,A l'oest
+barraca_5.question,Qui va construir la Barraca del Trenca Xic i quan?
+barraca_5.option_1,Pere Miralda el 1945
+barraca_5.option_2,Jaume Sellarés el 1927
+barraca_5.option_3,Antoni Roca el 1910
+barraca_5.option_4,Miquel Barceló el 1935
