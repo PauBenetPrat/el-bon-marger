@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-"El Bon Marger" is a geolocation-based game that guides players through 5 traditional dry-stone huts (barraques) in Mallorca. At each location, the player validates their position via GPS and answers a trivia question about dry-stone construction (marges). The game tracks accuracy, completion, and location verification, then presents a final score and review of missed questions.
+"El Bon Marger" is a geolocation-based game that guides players through 5 traditional dry-stone huts (barraques) in Guardiola. At each location, the player validates their position via GPS and answers a trivia question about dry-stone construction (marges). The game tracks accuracy, completion, and location verification, then presents a final score and review of missed questions.
 
 ## 2. Screens and Flow
 
