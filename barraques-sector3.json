@@ -868,6 +868,839 @@
       "history": "",
       "dataFitxa": "",
       "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "52M",
+      "name": "Barraca Teuleria Pont Comasua",
+      "address": "Ctra. C37z prop km 84-Pont de Comasua",
+      "altitude": 333,
+      "shape": "Circular",
+      "conservation": "Dolent",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.664185,
+        "lng": 1.743027
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula adossada al pendent del terreny, porta de llinda plana orientada a l'oest, té un esfondrament lateral i bona part de la coberta que la van intentar reparar amb teules del forn del costat.",
+      "history": "",
+      "dataFitxa": "3-6-3021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "53M",
+      "name": "Barraca del Barber",
+      "address": "Entre Can Codorniu i torrent de Can Roca",
+      "altitude": 391,
+      "shape": "Rectangular de dos cossos",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.656971,
+        "lng": 1.741618
+      },
+      "description": "Barraca de planta rectangular de dos cossos amb coberta de falsa cúpula conserva el túmul de terra i li falta la pedra de tancament, porta de llinda plana orientada al sud-est, té una espitllera, la part destinada als animals té la coberta esfondrada i a l'interior hi ha molta vegetació.",
+      "history": "",
+      "dataFitxa": "18-5-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "54M",
+      "name": "Barraca de Can Roca 2",
+      "address": "Ctra.C37z prop km 84 - Camí a Can Roca",
+      "altitude": 388,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.659288,
+        "lng": 1.748472
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula conserva el túmul de terra i part del voladís, porta de llinda plana orientada al sud, té una espitllera i en la part esquerra hi ha restes d'una paret.",
+      "history": "",
+      "dataFitxa": "21-6-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "55M",
+      "name": "Barraca camps Miralda 3",
+      "address": "Camí Raval del Parrot- Font de la Teula, sobre torrent dels Colomers",
+      "altitude": 376,
+      "shape": "Circular",
+      "conservation": "Regular",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.664667,
+        "lng": 1.769222
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, té esllavissades importants que de moment no afecten a l'interior, porta de llinda plana orientada al sud, en l'interior té una fornícula.",
+      "history": "",
+      "dataFitxa": "10-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "56M",
+      "name": "Barraca Peret de Cal Nen",
+      "address": "Entre camí Font Teula i camí de Ca l'Esteve",
+      "altitude": 372,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.667209,
+        "lng": 1.767384
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, conserva algunes pedres del voladís, porta de llinda plana orientada al sud-est, en l'interior té una fornícula.",
+      "history": "",
+      "dataFitxa": "9-9-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "57M",
+      "name": "Barraca del Cucut",
+      "address": "Camí Raval del Parrot, Font de la Teula i torrent dels Colomers.",
+      "altitude": 373,
+      "shape": "Circular",
+      "conservation": "Esfondrada",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.663105,
+        "lng": 1.768403
+      },
+      "description": "Barraca de planta circular, sols queda d'en peus un tros de paret.",
+      "history": "",
+      "dataFitxa": "1- 1 2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "58M",
+      "name": "Barraca del Sastre 2",
+      "address": "Ctra. C37z prop km 84c camí a Can Roca",
+      "altitude": 373,
+      "shape": "Circular",
+      "conservation": "Dolent",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.662607,
+        "lng": 1.746270
+      },
+      "description": "Barraca de planta circular, esfondrament de la coberta i part posterior, porta de llinda plana orientada al sud, està envoltada de ginestes.",
+      "history": "",
+      "dataFitxa": "29-9-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "59M",
+      "name": "Barraca Carena Ginestes 1",
+      "address": "Ctra. C37x prop km. 84 camí a Can Roca",
+      "altitude": 357,
+      "shape": "Circular",
+      "conservation": "Regular a dolent",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.662724,
+        "lng": 1.744704
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, porta de llinda plana orientada al sud-oest, esfondrament lateral important, té una espitllera i en l'interior una fornícula.",
+      "history": "",
+      "dataFitxa": "29-9-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "60M",
+      "name": "Barraca Carena Ginestes 3",
+      "address": "Ctra. C37z prop km 84 camí a Can Roca",
+      "altitude": 361,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.664238,
+        "lng": 1.744829
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, porta de llinda plana orientada al sud, té una espitllera.",
+      "history": "",
+      "dataFitxa": "29-9-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "61M",
+      "name": "Barraca Font del Boix 3",
+      "address": "Prop de la font del Boix",
+      "altitude": 427,
+      "shape": "Circular",
+      "conservation": "Dolent",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.648915,
+        "lng": 1.733743
+      },
+      "description": "Barraca de planta circular molt petita, té la coberta i part dels laterals esfondrats, porta orientada a l'est.",
+      "history": "Aquesta barraca va ser afectada per l'incendi del 2015.",
+      "dataFitxa": "7-3-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "62M",
+      "name": "Barraca de l'Escorsell 2",
+      "address": "Torrent del Colomers, prop urbanització",
+      "altitude": 407,
+      "shape": "Circular",
+      "conservation": "Molt bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.659236,
+        "lng": 1.764902
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, conserva el túmul de terra i el voladís, porta de llinda plana orientada al sud.",
+      "history": "",
+      "dataFitxa": "1-1-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "63M",
+      "name": "Barraca de l'Escorsell 3",
+      "address": "Torrent dels Colomers, prop Urbanització",
+      "altitude": 388,
+      "shape": "Circular",
+      "conservation": "Regular-Dolent",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.661379,
+        "lng": 1.766701
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, porta de llinda plana orientada a l'oest, té varies esllavissades, està envoltada de molta vegetació.",
+      "history": "",
+      "dataFitxa": "1-1-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "64M",
+      "name": "Barraca de l'Escorsell 1",
+      "address": "Torrent dels Colomers, prop Urbanització",
+      "altitude": 392,
+      "shape": "Circular",
+      "conservation": "Regular",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.661142,
+        "lng": 1.765735
+      },
+      "description": "Barraca de planta circular adossada al marge de la feixa, la coberta de falsa cúpula conserva el túmul de terra i part del voladís, porta de llinda plana orientada al sud, té una esllavissada lateral important.",
+      "history": "",
+      "dataFitxa": "25-3-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "65M",
+      "name": "Barraca Hort del Nieto",
+      "address": "Riera de Guardiola, sota C-37z km 84",
+      "altitude": 310,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.671498,
+        "lng": 1.749493
+      },
+      "description": "Barraca de planta circular adossada al pendent del terreny, coberta de falsa cúpula, conserva algunes pedres del voladís, porta de llinda plana orientada a l'oest, estava completament tapada d'esbarzers i rebrots d'antics ceps.",
+      "history": "",
+      "dataFitxa": "24-9-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "66M",
+      "name": "Barraca del Giralt 1",
+      "address": "Camí Raval del Parrot- Carrer de la Pau",
+      "altitude": 348,
+      "shape": "Circular",
+      "conservation": "Dolent",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.672478,
+        "lng": 1.767827
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, porta de llinda plana orientada al sud-oest, té esfondraments en la coberta i laterals.",
+      "history": "",
+      "dataFitxa": "18-3-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "67M",
+      "name": "Barraca Colomers 1",
+      "address": "Urbanització Ca l'Esteve, entrada B",
+      "altitude": 419,
+      "shape": "Quadrada",
+      "conservation": "Dolent",
+      "access": "Fàcil (dins una parcel·la particular)",
+      "coordinates": {
+        "lat": 41.658528,
+        "lng": 1.771431
+      },
+      "description": "Barraca de planta quadrada, porta orientada a l'est, té un forat molt gran a la coberta.",
+      "history": "",
+      "dataFitxa": "10-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "68M",
+      "name": "Barraca del Petxo 1",
+      "address": "Camí de Ca l'Esteve, prop Cal Miralda",
+      "altitude": 393,
+      "shape": "Quadrada",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.668364,
+        "lng": 1.764761
+      },
+      "description": "Barraca de planta quadrada amb coberta de falsa cúpula, té restes del voladís i un petit esfondrament frontal, porta de llinda plana orientada al sud-est, en l'interior té una fornícula.",
+      "history": "",
+      "dataFitxa": "19-3-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "69M",
+      "name": "Barraca del Giralt 2",
+      "address": "Entre camí Raval del Parrot-Carrer de la Pau",
+      "altitude": 357,
+      "shape": "Circular",
+      "conservation": "Regular-Dolent",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.672265,
+        "lng": 1.766527
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, porta de llinda plana orientada al sud-oest, té importants esfondraments a la coberta i en el lateral.",
+      "history": "",
+      "dataFitxa": "22-3-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "70M",
+      "name": "Barraca del Petxo 2",
+      "address": "Camí Ca l'Esteve, prop Cal Miralda",
+      "altitude": 393,
+      "shape": "Circular",
+      "conservation": "Dolent",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.667162,
+        "lng": 1.765022
+      },
+      "description": "Barraca de planta circular adossada al marge de la feixa, porta orientada a l'est, la coberta i la llinda de la porta estan esfondrades.",
+      "history": "",
+      "dataFitxa": "22-3-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "71M",
+      "name": "Barraca del Trenca Xic 1",
+      "address": "Camí de Guardiola a Ca l'Esteve",
+      "altitude": 408,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.663808,
+        "lng": 1.763436
+      },
+      "description": "Barraca de planta circular adossada al pendent del terreny, coberta de falsa cúpula, porta de llinda plana orientada al sud-est.",
+      "history": "",
+      "dataFitxa": "15-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "72M",
+      "name": "Barraca camí St. Simeó 2",
+      "address": "Camí st. Simeó, prop font del Boix",
+      "altitude": 423,
+      "shape": "Irregular",
+      "conservation": "Dolent",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.648396,
+        "lng": 1.732063
+      },
+      "description": "Barraca de planta irregular adossada al pendent del terreny, porta de llinda plana orientada al sud-oest, té un esfondrament important en el lateral i un forat a la coberta, té una espitllera i en l'interior una fornícula.",
+      "history": "",
+      "dataFitxa": "3-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "72M",
+      "name": "Barraca camí St. Simeó 2",
+      "address": "Camí st. Simeó, prop font del Boix",
+      "altitude": 423,
+      "shape": "Irregular",
+      "conservation": "Dolent",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.648396,
+        "lng": 1.732063
+      },
+      "description": "Barraca de planta irregular adossada al pendent del terreny, porta de llinda plana orientada al sud-oest, té un esfondrament important en el lateral i un forat a la coberta, té una espitllera i en l'interior una fornícula.",
+      "history": "",
+      "dataFitxa": "3-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "73M",
+      "name": "Barraca \"corriols\" 4",
+      "address": "Bosc Miralda recorregut \"corriols\"",
+      "altitude": 382,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.664297,
+        "lng": 1.752173
+      },
+      "description": "Barraca de planta circular adossada al pendent del terreny, coberta de falsa cúpula, conserva el túmul de terra, porta de llinda plana orientada al sud-est, té una espitllera.",
+      "history": "",
+      "dataFitxa": "5-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "74M",
+      "name": "Barraca del Pujolar",
+      "address": "C37z km. 84, prop Poalor",
+      "altitude": 355,
+      "shape": "Circular",
+      "conservation": "Regular",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.666470,
+        "lng": 1.748416
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, porta de llinda plana orientada al sud-est, té un esfondrament en la part posterior i en l'interior té dues fornícules.",
+      "history": "",
+      "dataFitxa": "5-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "75M",
+      "name": "Barraca de Poalor 1",
+      "address": "Carretera C-37z km 84, zona Poalor",
+      "altitude": 370,
+      "shape": "Irregular",
+      "conservation": "Regular",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.667409,
+        "lng": 1.748638
+      },
+      "description": "Barraca de planta irregular construïda adossada completament a unes roques, té un esfondrament lateral, coberta de falsa cúpula, porta de llinda plana orientada al sud-est, té una espitllera.",
+      "history": "",
+      "dataFitxa": "5-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "76M",
+      "name": "Barraca de Poalor 2",
+      "address": "Carretera C-37 prop km 84",
+      "altitude": 347,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.667855,
+        "lng": 1.747302
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula amb fumeral, conserva el túmul de terra i part del voladís, porta de llinda plana orientada al sud",
+      "history": "",
+      "dataFitxa": "5-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "77M",
+      "name": "Barraca Ca l'Esteve 2",
+      "address": "Urbanització Ca l'Esteve, prop de Centre Kadampa",
+      "altitude": 414,
+      "shape": "Circular",
+      "conservation": "Dolent",
+      "access": "Dins una parcel·la particular",
+      "coordinates": {
+        "lat": 41.657148,
+        "lng": 1.762916
+      },
+      "description": "Barraca de planta circular porta de llinda plana orientada al nord, té una porta de ferro, la coberta i part posterior estan esfondrades.",
+      "history": "",
+      "dataFitxa": "24-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "78M",
+      "name": "Barraca de Ca la Pepeta",
+      "address": "Carretera C-37z prop km 84",
+      "altitude": 342,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.664876,
+        "lng": 1.748125
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, porta de llinda plana orientada al sud, té una espitllera i una petita esllavissada frontal, en l'interior té un cocó.",
+      "history": "",
+      "dataFitxa": "25-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "79M",
+      "name": "Barraca del Roca 2",
+      "address": "Torrent de Torruella, prop Urb. Ca l'Esteve",
+      "altitude": 356,
+      "shape": "Irregular",
+      "conservation": "Bo",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.664075,
+        "lng": 1.748672
+      },
+      "description": "Barraca de planta irregular construïda entre dues grans roques formant triangle, sols hi ha una paret de pedra seca en el frontal i part del lateral, porta de llinda plana orientada al sud-est, té una espitllera.",
+      "history": "",
+      "dataFitxa": "25-4-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "80M",
+      "name": "Barraca Codorniu 2",
+      "address": "Can Codorniu",
+      "altitude": 383,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.657448,
+        "lng": 1.737234
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, conserva algunes pedres del voladís, porta de llinda plana orientada a l'est, té una espitllera",
+      "history": "",
+      "dataFitxa": "21-6-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "81M",
+      "name": "Barraca Carena de Poalor 1",
+      "address": "Poalor, C-37z, km 84 i 85",
+      "altitude": 355,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.669903,
+        "lng": 1.752645
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, conserva el túmul de terra i part del voladís, porta de llinda plana orientada al sud, té tres espitlleres i un petit esfondrament.",
+      "history": "",
+      "dataFitxa": "21-7-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "82M",
+      "name": "Barraca Torrent del Trullàs 1",
+      "address": "Torrent del Trullàs, prop Poalor",
+      "altitude": 350,
+      "shape": "Quadrada",
+      "conservation": "Regular",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.668504,
+        "lng": 1.752540
+      },
+      "description": "Barraca de planta quadrada amb coberta de falsa cúpula, conserva el túmul de terra i algunes pedres del voladís, porta de llinda plana orientada al sud, té una espitllera i en la part posterior una esllavissada.",
+      "history": "",
+      "dataFitxa": "21-7-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "83M",
+      "name": "Barraca camps Miralda 3",
+      "address": "Camí Ca l'Esteve, prop Cal Miralda",
+      "altitude": 400,
+      "shape": "Circular",
+      "conservation": "Regular",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.665715,
+        "lng": 1.763692
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, porta orientada a l'est, té una esllavissada lateral important que de moment no afecte a l'interior.",
+      "history": "",
+      "dataFitxa": "14-8-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "84M",
+      "name": "Barraca camps Miralda 1",
+      "address": "Camí Ca l'Esteve, prop de Cal Miralda",
+      "altitude": 394,
+      "shape": "Irregular",
+      "conservation": "Dolent",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.665118,
+        "lng": 1.763977
+      },
+      "description": "Barraca molt petita de planta irregular adossada al pendent del terreny i a una roca, porta orientada a l'est, té la coberta i la part posterior esfondrades.",
+      "history": "",
+      "dataFitxa": "9-9-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "85M",
+      "name": "Barraca Ca l'Esteve 1",
+      "address": "Urb. Ca l'Esteve, carrer Matagalls a tocar torrent de Torruella",
+      "altitude": 386,
+      "shape": "Rectangular",
+      "conservation": "Bo",
+      "access": "Dins una propietat privada",
+      "coordinates": {
+        "lat": 41.661197,
+        "lng": 1.751284
+      },
+      "description": "Barraca de planta rectangular, porta de llinda plana orientada al sud.",
+      "history": "",
+      "dataFitxa": "14-6-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "86M",
+      "name": "Barraca del Salvador de la Caseta",
+      "address": "Cal Miralda-Bosc Caseta",
+      "altitude": 349,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.673841,
+        "lng": 1.761581
+      },
+      "description": "Barraca de planta circular coberta de falsa cúpula, té un ràfec de pedres volades i conserva el túmul de terra, porta de llinda plana orientada al sud-est, té una espitllera i un petit enfondrament.",
+      "history": "",
+      "dataFitxa": "19-3-2021",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "87M",
+      "name": "Barraca del Ton Pastor",
+      "address": "Bosc de la Caseta prop de l'Església",
+      "altitude": 326,
+      "shape": "Quadrada",
+      "conservation": "Dolent",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.674147,
+        "lng": 1.762001
+      },
+      "description": "Barraca de planta quadrada amb coberta de falsa cúpula, porta de llinda plana orientada al sud-est, té esllavissades importants en el lateral i part posterior també li falta la pedra de tancament de la cúpula.",
+      "history": "",
+      "dataFitxa": "28-3-2022",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "88M",
+      "name": "Barraca de Cal Simón",
+      "address": "Can Miralda- C37z entre km 84 i 85",
+      "altitude": 345,
+      "shape": "Circular",
+      "conservation": "Dolent",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.667364,
+        "lng": 1.754694
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, porta de llinda plana orientada sud-est, mitja coberta conserva el túmul de terra i l'altre mitja està esfondrada, té una espitllera i en l'interior una fornícula, té un rebrot de cep bort enfilat per tota la barraca.",
+      "history": "",
+      "dataFitxa": "17-9-2022",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "89M",
+      "name": "Barraca Buiga Cabanas",
+      "address": "Bosc Miralda, Ca l'Esteve, recorregut \"Els Corriols\"",
+      "altitude": 411,
+      "shape": "Ferradura",
+      "conservation": "Dolent",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.660299,
+        "lng": 1.760048
+      },
+      "description": "Barraca de planta de ferradura , porta de llinda plana orientada nord-est, té la coberta esfondrada",
+      "history": "",
+      "dataFitxa": "19-10-2022",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "90M",
+      "name": "Barraca del Llebrer 1",
+      "address": "Can Bonastre-Torrent Pellecs-Balme LLebrer",
+      "altitude": 419,
+      "shape": "Quadrada",
+      "conservation": "Bo",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.647894,
+        "lng": 1.729673
+      },
+      "description": "Barraca de planta quadrada amb coberta de falsa cúpula, porta de llinda plana orientada su-oest, construïda amb pedra molt bona, té excel.lents vistes a Montserrat.",
+      "history": "",
+      "dataFitxa": "6-1-2023",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "91M",
+      "name": "Barraca de l'Enric 2",
+      "address": "Enric de la Torre",
+      "altitude": 400,
+      "shape": "Circular",
+      "conservation": "Esfondrada",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.653292,
+        "lng": 1.735571
+      },
+      "description": "Barraca de planta circular, sols quedant uns 50 cm de mur, molt tapada per la vegetació al costat d'una feixa.",
+      "history": "",
+      "dataFitxa": "4-2-2023",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "92M",
+      "name": "Barraca de l'Enric 3",
+      "address": "Prop de Can Codorniu, camí a St. Simeó",
+      "altitude": 391,
+      "shape": "Circular",
+      "conservation": "Enrunada",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.654271,
+        "lng": 1.733987
+      },
+      "description": "Barraca de planta circular completament esfondrada al costat d'una feixa.",
+      "history": "",
+      "dataFitxa": "4-2-2023",
+      "authors": ""
+    },
+    {
+      "id": "93M",
+      "name": "Barraca del Llebrer 2",
+      "address": "Torrent dels Pèlecs",
+      "altitude": 404,
+      "shape": "Irregular",
+      "conservation": "Esfondrada",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.648804,
+        "lng": 1.729800
+      },
+      "description": "Barraca de planta irregular, sols queda 1 metre de mur aprox. Té una espitllera i la porta orientada al sud-est.",
+      "history": "",
+      "dataFitxa": "23-3-2023",
+      "authors": ""
+    },
+    {
+      "id": "94M",
+      "name": "Barraca Ca l'Esteve 3",
+      "address": "Urbanització Ca l'Esteve( finca particular)",
+      "altitude": 451,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.647220,
+        "lng": 1.751026
+      },
+      "description": "Barraca de planta circular amb coberta de falsa cúpula, porta de llinda plana orientada sud-est.",
+      "history": "",
+      "dataFitxa": "17-2-2024",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "95M",
+      "name": "Barraca Ca l'Esteve 4",
+      "address": "Urbanització Ca l'Esteve, finca particular",
+      "altitude": 467,
+      "shape": "Rectangular",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.648992,
+        "lng": 1.753486
+      },
+      "description": "Barraca de planta rectangular amb coberta de falsa cúpula adossada a un marge, porta de llinda plana orientada al sud.",
+      "history": "",
+      "dataFitxa": "17-2-2024",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "96M",
+      "name": "Barraca Els Colomers 2",
+      "address": "Urb. Ca l'Esteve-Els Colomers(finca particular)",
+      "altitude": 413,
+      "shape": "Circular",
+      "conservation": "Bo",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.657261,
+        "lng": 1.768627
+      },
+      "description": "Barraca de planta circular adossada al pendent del terreny, la coberta de falsa cúpula conserva el túmul de terra i algunes pedres del voladís, porta de llinda plana orientada al nord, hi ha una construcció de totxos adossada a la barraca.",
+      "history": "",
+      "dataFitxa": "15-4-2024",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "97M",
+      "name": "Barraca Vilalta 11",
+      "address": "Enric de la Torre-Vilalta",
+      "altitude": 405,
+      "shape": "Irregular",
+      "conservation": "Regular",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.654529,
+        "lng": 1.742526
+      },
+      "description": "Barraca de planta irregular adossada a unes roques grans amb coberta de falsa cúpula i porta de llinda plana orientada al sud, té un forat gran a la coberta i esllavissada en el lateral dret, en l'interior té una fornícula.",
+      "history": "",
+      "dataFitxa": "8-11-2024",
+      "authors": ""
+    },
+    {
+      "id": "98M",
+      "name": "Barraca Buiga del Cabanas 2",
+      "address": "Bosc Miralda, camí Ca l'Esteve",
+      "altitude": 411,
+      "shape": "Quadrada",
+      "conservation": "Dolent",
+      "access": "Fàcil",
+      "coordinates": {
+        "lat": 41.660792,
+        "lng": 1.760313
+      },
+      "description": "Barraca quadrada, porta oest, esfondrada, sols queda un metre aprox. de mur, possiblement la coberta era de bigues, al costat hi ha un aljub o dipòsit d'aigua.",
+      "history": "",
+      "dataFitxa": "14-09-2025",
+      "authors": "Assumpció Cots- Anselm Francitorra"
+    },
+    {
+      "id": "99M",
+      "name": "Barraca Vilalta 12",
+      "address": "Camí del Pontarró de Can Roca a Vilalta",
+      "altitude": 444,
+      "shape": "Quadrada",
+      "conservation": "Bo",
+      "access": "Complicat",
+      "coordinates": {
+        "lat": 41.649066,
+        "lng": 1.747923
+      },
+      "description": "Barraca quadrada amb coberta de falsa cúpula conserva part del voladís, porta de llinda plana orientada sud-est, té una espitllera i en l'interior una fornícula, la llinda està trencada i té un esfondrament a la part esquerra que deforma l'interior i fa pensar en un possible enderroc.",
+      "history": "Aquesta barraca va ser afectada per l'incendi del 2015 i en l'actualitat està completament tapada per la vegetació i troncs cremats.",
+      "dataFitxa": "3-4-2026",
+      "authors": "Assumpció Cots- Anselm Francitorra"
     }
   ]
 }
