@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Bon Marger</title>
+  <meta name="description" content="Joc de geolocalització per descobrir les barraques de marger de Mallorca">
+  <meta name="theme-color" content="#2d5016">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+
+    <!-- Header -->
+    <header class="game-header">
+      <h1>El Bon Marger</h1>
+      <p class="subtitle">Descobreix les barraques de marge de Mallorca</p>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progress-bar">
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+    </div>
+
+    <!-- Screen: Start -->
+    <div id="screen-start" class="screen active">
+      <div class="card">
+        <h2>Benvingut/da!</h2>
+        <p>
+          "El Bon Marger" és un joc que et porta a descobrir 5 barraques de marge
+          escampades per Mallorca. A cada barraca hauràs de verificar la teva
+          ubicació i respondre una pregunta sobre el món de la pedra en sec.
+        </p>
+        <p class="muted">
+          Necessitaràs activar la localització del teu dispositiu per jugar.
+          El joc es juga a l'aire lliure — porta calçat còmode!
+        </p>
+        <div class="btn-group" style="margin-top: 20px;">
+          <button id="btn-start" class="btn btn-primary">Començar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen: Go To Barraca -->
+    <div id="screen-go-to" class="screen">
+      <div class="card">
+        <h2 id="go-to-title">Ves a la barraca 1</h2>
+        <p id="go-to-description">Barraca 1 de 5.</p>
+
+        <a id="go-to-info" class="info-link" href="#" target="_blank" rel="noopener">
+          ℹ️ + info sobre aquesta barraca
+        </a>
+
+        <div id="validate-section" class="hidden">
+          <div id="validate-content"></div>
+          <div id="validate-buttons" class="btn-group hidden">
+            <button id="btn-revalidate" class="btn btn-outline btn-small">
+              📍 Revalidar ubicació
+            </button>
+            <button id="btn-continue" class="btn btn-primary btn-small">
+              Continuar →
+            </button>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-top: 16px;">
+          <button id="btn-arrived" class="btn btn-primary">He arribat</button>
+          <button class="btn btn-danger-outline btn-small btn-end-game">
+            Finalitzar joc
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen: Question -->
+    <div id="screen-question" class="screen">
+      <div class="card">
+        <h2 id="question-title">Pregunta</h2>
+        <ul id="options-container" class="options-list"></ul>
+        <div class="btn-group">
+          <button id="btn-answer" class="btn btn-primary" disabled>
+            Respondre
+          </button>
+          <button class="btn btn-danger-outline btn-small btn-end-game">
+            Finalitzar joc
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen: Results -->
+    <div id="screen-results" class="screen">
+      <div class="card">
+        <h2>Enhorabona! 🎉</h2>
+        <p>Has acabat el joc d'El Bon Marger!</p>
+
+        <div class="score-display">
+          <div class="score-number" id="score-percent">0%</div>
+          <div class="score-label">Puntuació final</div>
+        </div>
+
+        <div class="score-breakdown">
+          <div class="score-item">
+            <div class="value" id="score-answers">0/0</div>
+            <div class="label">Respostes correctes</div>
+          </div>
+          <div class="score-item">
+            <div class="value" id="score-completion">0/5</div>
+            <div class="label">Barraques visitades</div>
+          </div>
+          <div class="score-item">
+            <div class="value" id="score-locations">—</div>
+            <div class="label">Ubicacions OK</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Resum de respostes fallades</h2>
+        <div id="review-container" class="review-list"></div>
+      </div>
+
+      <div class="btn-group" style="margin-top: 16px;">
+        <button id="btn-restart" class="btn btn-accent">Tornar a jugar</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
