@@ -67,6 +67,9 @@
     const group = L.featureGroup(barracaMarkers);
     map.fitBounds(group.getBounds().pad(0.1));
 
+    // Load real GPX route from Wikiloc
+    loadGpxRoute();
+
     // Start tracking user position
     startLocationTracking();
 
@@ -158,6 +161,48 @@
     if (map) {
       setTimeout(() => map.invalidateSize(), 100);
     }
+  }
+
+  // Load and parse GPX route from Wikiloc
+  function loadGpxRoute() {
+    fetch("ruta-barraques-pedra-seca-2026.gpx")
+      .then((response) => response.text())
+      .then((gpxText) => {
+        const parser = new DOMParser();
+        const gpxDoc = parser.parseFromString(gpxText, "application/xml");
+        
+        // Extract all track points
+        const trackPoints = gpxDoc.querySelectorAll("trkpt");
+        const coords = [];
+        
+        trackPoints.forEach((pt) => {
+          const lat = parseFloat(pt.getAttribute("lat"));
+          const lng = parseFloat(pt.getAttribute("lon"));
+          if (!isNaN(lat) && !isNaN(lng)) {
+            coords.push([lat, lng]);
+          }
+        });
+        
+        if (coords.length > 0) {
+          // Remove simplified route if exists
+          if (routeLine) {
+            map.removeLayer(routeLine);
+          }
+          
+          // Draw real GPX route
+          routeLine = L.polyline(coords, {
+            color: "#2d5016",
+            weight: 4,
+            opacity: 0.8,
+            lineJoin: "round",
+          }).addTo(map);
+          
+          console.log(`GPX route loaded: ${coords.length} points`);
+        }
+      })
+      .catch((error) => {
+        console.warn("Could not load GPX route, using simplified route:", error);
+      });
   }
 
   // Public API
