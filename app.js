@@ -18,12 +18,28 @@
     goTo: document.getElementById("screen-go-to"),
     question: document.getElementById("screen-question"),
     results: document.getElementById("screen-results"),
+    map: document.getElementById("screen-map"),
   };
 
   // ---- Utility: Show/Hide Screens ----
   function showScreen(name) {
     Object.values(screens).forEach((s) => s.classList.remove("active"));
     screens[name].classList.add("active");
+
+    // Show floating map button only during game (not on start, results, or map itself)
+    const floatingBtn = document.getElementById("btn-floating-map");
+    if (name === "goTo" || name === "question") {
+      floatingBtn.classList.remove("hidden");
+    } else {
+      floatingBtn.classList.add("hidden");
+    }
+
+    // Initialize map when opening map screen
+    if (name === "map") {
+      GameMap.init();
+      GameMap.refresh();
+      GameMap.highlightCurrent(currentBarracaIndex);
+    }
   }
 
   // ---- Utility: Haversine Distance (meters) ----
@@ -384,6 +400,34 @@
     currentLocationStatus = null;
     selectedOptionIndex = null;
     showScreen("start");
+  });
+
+  // ---- Map Navigation ----
+  function openMap() {
+    showScreen("map");
+  }
+
+  // "Veure mapa" button on start screen
+  document.getElementById("btn-show-map").addEventListener("click", openMap);
+
+  // Floating map button during game
+  document.getElementById("btn-floating-map").addEventListener("click", openMap);
+
+  // "Tornar" button on map screen
+  document.getElementById("btn-map-back").addEventListener("click", () => {
+    // Return to the appropriate screen based on game state
+    if (currentBarracaIndex === 0 && answers.length === 0) {
+      showScreen("start");
+    } else if (selectedOptionIndex !== null || document.getElementById("screen-question").classList.contains("active")) {
+      showScreen("question");
+    } else {
+      showScreen("goTo");
+    }
+  });
+
+  // "Centrar en mi" button on map screen
+  document.getElementById("btn-map-center").addEventListener("click", () => {
+    GameMap.centerOnUser();
   });
 
   // ---- Init ----

@@ -6,6 +6,7 @@
   <title>El Bon Marger</title>
   <meta name="description" content="Joc de geolocalització per descobrir les barraques de pedra en sec de La Guíxola">
   <meta name="theme-color" content="#2d5016">
+  <link rel="stylesheet" href="leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -48,6 +49,7 @@
         </p>
         <div class="btn-group" style="margin-top: 20px;">
           <button id="btn-start" class="btn btn-primary">Començar</button>
+          <button id="btn-show-map" class="btn btn-outline">🗺️ Veure mapa</button>
         </div>
       </div>
     </div>
@@ -138,7 +140,21 @@
       </div>
     </div>
 
+    <!-- Screen: Map -->
+    <div id="screen-map" class="screen">
+      <div class="map-header">
+        <button id="btn-map-back" class="btn btn-outline btn-small">← Tornar</button>
+        <button id="btn-map-center" class="btn btn-outline btn-small">📍 Centrar en mi</button>
+      </div>
+      <div id="map-container" class="map-container"></div>
+    </div>
+
   </div>
+
+  <!-- Floating map button (visible during game) -->
+  <button id="btn-floating-map" class="btn-floating-map hidden" title="Veure mapa">
+    🗺️
+  </button>
 
   <footer class="game-footer">
     <p>Fet per <strong>Pau Benet Prat</strong></p>
@@ -149,6 +165,8 @@
   </footer>
 
   <script src="data.js"></script>
+  <script src="leaflet.js"></script>
+  <script src="map.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
