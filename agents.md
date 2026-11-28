@@ -53,7 +53,7 @@ States:
 finalScore = (answerScore + completionScore + locationScore) / 3
 
 answerScore     = correctAnswers / totalAnswered (0–1)
-completionScore = barraquesVisited / 5 (0–1)
+completionScore = barraquesVisited / totalBarraques (0–1)
 locationScore   = correctLocations / totalLocationChecks (0–1, or excluded if never shared)
 ```
 

@@ -76,7 +76,7 @@
     document.getElementById("go-to-title").textContent =
       `Ves a la ${barraca.name}`;
     document.getElementById("go-to-description").textContent =
-      `Barraca ${barraca.id} de 5. Ves fins a la ubicació i prem "He arribat".`;
+      `Barraca ${currentBarracaIndex + 1} de ${barraques.length}. Ves fins a la ubicació i prem "He arribat".`;
 
     const infoLink = document.getElementById("go-to-info");
     infoLink.href = barraca.infoUrl;
@@ -337,7 +337,7 @@
     document.getElementById("score-answers").textContent =
       `${correctAnswers}/${totalAnswered}`;
     document.getElementById("score-completion").textContent =
-      `${barraquesVisited}/${totalBarraca}`;
+      `${barraquesVisited}/${barraques.length}`;
     document.getElementById("score-locations").textContent = hasLocationData
       ? `${correctLocations}/${locationChecks.length}`
       : "—";

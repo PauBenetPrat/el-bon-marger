@@ -55,7 +55,7 @@ Content:
 1. **Congratulations message**: "Enhorabona! Has acabat el joc d'El Bon Marger 🎉"
 2. **Final score** (0–100%) with breakdown:
    - Respostes correctes: X/Y
-   - Joc completat: N/5 barraques
+   - Joc completat: N/9 barraques
    - Ubicacions verificades: M/P
 3. **Summary of failed questions**: for each wrong answer, show:
    - Barraca name
@@ -86,7 +86,7 @@ If no location was ever verified: `finalScore = (answerScore + completionScore) 
 
 ## 5. Data
 
-5 barraques with:
+9 barraques with:
 - Name
 - GPS coordinates (lat, lng)
 - Tolerance in meters

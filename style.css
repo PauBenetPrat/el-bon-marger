@@ -399,6 +399,32 @@ body {
   to { transform: rotate(360deg); }
 }
 
+/* ---- Footer ---- */
+
+.game-footer {
+  text-align: center;
+  padding: 32px 0 16px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.footer-links a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
 /* ---- Utility ---- */
 
 .hidden {
