@@ -49,7 +49,6 @@
         </p>
         <div class="btn-group" style="margin-top: 20px;">
           <button id="btn-start" class="btn btn-primary">Començar</button>
-          <button id="btn-show-map" class="btn btn-outline">🗺️ Veure mapa</button>
         </div>
       </div>
     </div>
@@ -84,6 +83,12 @@
           </button>
         </div>
       </div>
+
+      <!-- Map thumbnail -->
+      <div class="map-thumbnail">
+        <div id="map-container-go-to" class="map-thumbnail-container"></div>
+        <button id="btn-expand-map-go-to" class="btn-expand-map" title="Pantalla completa">⤢</button>
+      </div>
     </div>
 
     <!-- Screen: Question -->
@@ -100,6 +105,12 @@
             Finalitzar joc
           </button>
         </div>
+      </div>
+
+      <!-- Map thumbnail -->
+      <div class="map-thumbnail">
+        <div id="map-container-question" class="map-thumbnail-container"></div>
+        <button id="btn-expand-map-question" class="btn-expand-map" title="Pantalla completa">⤢</button>
       </div>
     </div>
 
@@ -140,21 +151,16 @@
       </div>
     </div>
 
-    <!-- Screen: Map -->
-    <div id="screen-map" class="screen">
-      <div class="map-header">
-        <button id="btn-map-back" class="btn btn-outline btn-small">← Tornar</button>
-        <button id="btn-map-center" class="btn btn-outline btn-small">📍 Centrar en mi</button>
-      </div>
-      <div id="map-container" class="map-container"></div>
-    </div>
-
   </div>
 
-  <!-- Floating map button (visible during game) -->
-  <button id="btn-floating-map" class="btn-floating-map hidden" title="Veure mapa">
-    🗺️
-  </button>
+  <!-- Fullscreen map overlay -->
+  <div id="map-overlay" class="map-overlay">
+    <div class="map-header">
+      <button id="btn-close-map" class="btn btn-outline btn-small">← Tornar</button>
+      <button id="btn-map-center" class="btn btn-outline btn-small">📍 Centrar en mi</button>
+    </div>
+    <div id="map-container" class="map-container"></div>
+  </div>
 
   <footer class="game-footer">
     <p>Fet per <strong>Pau Benet Prat</strong></p>

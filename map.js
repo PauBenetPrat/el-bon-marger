@@ -1,16 +1,24 @@
 // Map Module — Leaflet integration
-// Shows: all barraques (numbered markers), simplified route, and live user position
+// Shows: all barraques (numbered markers), GPX route, and live user position
+// Supports thumbnail view and fullscreen view
 
 (function () {
   "use strict";
 
-  let map = null;
-  let userMarker = null;
-  let userAccuracyCircle = null;
+  // Two map instances: one for go_to screen, one for question screen
+  // They share the same data but are independent Leaflet maps
+  let maps = {
+    goTo: null,
+    question: null,
+    fullscreen: null,
+  };
+  let userMarkers = {};
+  let userAccuracyCircles = {};
   let watchId = null;
-  let barracaMarkers = [];
-  let routeLine = null;
-  let isInitialized = false;
+  let barracaMarkersList = { goTo: [], question: [], fullscreen: [] };
+  let routeLines = {};
+  let isInitialized = { goTo: false, question: false };
+  let currentView = "goTo"; // Track which screen we're on
 
   // Custom icon for barraques (numbered)
   function createBarracaIcon(index) {
@@ -30,60 +38,113 @@
     iconAnchor: [10, 10],
   });
 
-  // Initialize the map (called once when map screen opens)
-  function initMap() {
-    if (isInitialized) return;
+  // Initialize a map instance for a specific container
+  function initMapForContainer(containerId, mapKey) {
+    if (maps[mapKey]) return maps[mapKey];
 
-    map = L.map("map-container", {
+    const container = document.getElementById(containerId);
+    if (!container) return null;
+
+    const map = L.map(containerId, {
       zoomControl: true,
-      attributionControl: true,
+      attributionControl: false, // Hide attribution in thumbnail
     });
 
-    // OpenStreetMap tiles (requires internet)
+    // OpenStreetMap tiles
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: "© OpenStreetMap",
     }).addTo(map);
 
     // Add barraca markers
+    barracaMarkersList[mapKey] = [];
     barraques.forEach((barraca, index) => {
       const marker = L.marker([barraca.lat, barraca.lng], {
         icon: createBarracaIcon(index),
       }).bindPopup(`<strong>${barraca.name}</strong><br>${barraca.id}`);
       marker.addTo(map);
-      barracaMarkers.push(marker);
+      barracaMarkersList[mapKey].push(marker);
     });
 
-    // Draw simplified route (connects barraques in order)
+    // Draw route (will be replaced by GPX when loaded)
     const routeCoords = barraques.map((b) => [b.lat, b.lng]);
-    routeLine = L.polyline(routeCoords, {
+    routeLines[mapKey] = L.polyline(routeCoords, {
       color: "#2d5016",
-      weight: 3,
+      weight: mapKey === "fullscreen" ? 4 : 2,
       opacity: 0.7,
-      dashArray: "8, 8",
+      dashArray: mapKey === "fullscreen" ? null : "4, 4",
     }).addTo(map);
 
     // Fit map to show all barraques
-    const group = L.featureGroup(barracaMarkers);
+    const group = L.featureGroup(barracaMarkersList[mapKey]);
     map.fitBounds(group.getBounds().pad(0.1));
 
-    // Load real GPX route from Wikiloc
-    loadGpxRoute();
+    // Load GPX route
+    loadGpxRouteForMap(map, mapKey);
 
-    // Start tracking user position
-    startLocationTracking();
-
-    isInitialized = true;
+    maps[mapKey] = map;
+    return map;
   }
 
-  // Start GPS tracking
+  // Initialize map for current screen
+  function initMap() {
+    const containerId = currentView === "goTo" ? "map-container-go-to" : "map-container-question";
+    const mapKey = currentView;
+    
+    if (!isInitialized[mapKey]) {
+      initMapForContainer(containerId, mapKey);
+      isInitialized[mapKey] = true;
+      startLocationTracking();
+    }
+    
+    // Refresh map size
+    if (maps[mapKey]) {
+      setTimeout(() => maps[mapKey].invalidateSize(), 100);
+    }
+  }
+
+  // Load GPX route for a specific map
+  function loadGpxRouteForMap(map, mapKey) {
+    fetch("ruta-barraques-pedra-seca-2026.gpx")
+      .then((response) => response.text())
+      .then((gpxText) => {
+        const parser = new DOMParser();
+        const gpxDoc = parser.parseFromString(gpxText, "application/xml");
+        
+        const trackPoints = gpxDoc.querySelectorAll("trkpt");
+        const coords = [];
+        
+        trackPoints.forEach((pt) => {
+          const lat = parseFloat(pt.getAttribute("lat"));
+          const lng = parseFloat(pt.getAttribute("lon"));
+          if (!isNaN(lat) && !isNaN(lng)) {
+            coords.push([lat, lng]);
+          }
+        });
+        
+        if (coords.length > 0 && routeLines[mapKey]) {
+          map.removeLayer(routeLines[mapKey]);
+          
+          routeLines[mapKey] = L.polyline(coords, {
+            color: "#2d5016",
+            weight: mapKey === "fullscreen" ? 4 : 2,
+            opacity: 0.8,
+            lineJoin: "round",
+          }).addTo(map);
+        }
+      })
+      .catch((error) => {
+        console.warn(`Could not load GPX for ${mapKey}:`, error);
+      });
+  }
+
+  // Start GPS tracking (updates all active maps)
   function startLocationTracking() {
     if (!navigator.geolocation) {
       console.warn("Geolocation not supported");
       return;
     }
 
-    // Clear any existing watch
     if (watchId !== null) {
       navigator.geolocation.clearWatch(watchId);
     }
@@ -94,7 +155,12 @@
         const lng = position.coords.longitude;
         const accuracy = position.coords.accuracy;
 
-        updateUserMarker(lat, lng, accuracy);
+        // Update user marker on all maps
+        Object.keys(maps).forEach((key) => {
+          if (maps[key]) {
+            updateUserMarker(key, lat, lng, accuracy);
+          }
+        });
       },
       (error) => {
         console.warn("Geolocation error:", error.message);
@@ -107,20 +173,21 @@
     );
   }
 
-  // Update user marker on map
-  function updateUserMarker(lat, lng, accuracy) {
+  // Update user marker on a specific map
+  function updateUserMarker(mapKey, lat, lng, accuracy) {
+    const map = maps[mapKey];
     if (!map) return;
 
-    if (userMarker) {
-      userMarker.setLatLng([lat, lng]);
-      userAccuracyCircle.setLatLng([lat, lng]);
-      userAccuracyCircle.setRadius(accuracy);
+    if (userMarkers[mapKey]) {
+      userMarkers[mapKey].setLatLng([lat, lng]);
+      userAccuracyCircles[mapKey].setLatLng([lat, lng]);
+      userAccuracyCircles[mapKey].setRadius(accuracy);
     } else {
-      userMarker = L.marker([lat, lng], { icon: userIcon })
+      userMarkers[mapKey] = L.marker([lat, lng], { icon: userIcon })
         .bindPopup("📍 Tu ets aquí")
         .addTo(map);
 
-      userAccuracyCircle = L.circle([lat, lng], {
+      userAccuracyCircles[mapKey] = L.circle([lat, lng], {
         radius: accuracy,
         color: "#4285f4",
         fillColor: "#4285f4",
@@ -128,81 +195,74 @@
         weight: 1,
       }).addTo(map);
 
-      // Center map on user first time
-      map.setView([lat, lng], 16);
+      // Center map on user first time (only fullscreen)
+      if (mapKey === "fullscreen") {
+        map.setView([lat, lng], 16);
+      }
     }
   }
 
   // Highlight current target barraca
   function highlightCurrentBarraca(index) {
-    barracaMarkers.forEach((marker, i) => {
-      const el = marker.getElement();
-      if (!el) return;
-      const inner = el.querySelector(".barraca-marker-inner");
-      if (!inner) return;
+    Object.keys(barracaMarkersList).forEach((mapKey) => {
+      barracaMarkersList[mapKey].forEach((marker, i) => {
+        const el = marker.getElement();
+        if (!el) return;
+        const inner = el.querySelector(".barraca-marker-inner");
+        if (!inner) return;
 
-      if (i === index) {
-        inner.classList.add("current");
-      } else {
-        inner.classList.remove("current");
-      }
+        if (i === index) {
+          inner.classList.add("current");
+        } else {
+          inner.classList.remove("current");
+        }
+      });
     });
   }
 
   // Center map on user position
-  function centerOnUser() {
-    if (userMarker) {
-      map.setView(userMarker.getLatLng(), 17);
+  function centerOnUser(mapKey) {
+    const map = maps[mapKey];
+    if (map && userMarkers[mapKey]) {
+      map.setView(userMarkers[mapKey].getLatLng(), 17);
     }
   }
 
-  // Invalidate map size (call when showing map after display:none)
+  // Set current view (called from app.js)
+  function setCurrentView(view) {
+    currentView = view;
+  }
+
+  // Open fullscreen map
+  function openFullscreen() {
+    if (!maps.fullscreen) {
+      initMapForContainer("map-container", "fullscreen");
+    }
+    
+    // Copy current view state to fullscreen
+    const sourceMap = maps[currentView];
+    if (sourceMap) {
+      maps.fullscreen.setView(sourceMap.getCenter(), sourceMap.getZoom());
+    }
+    
+    setTimeout(() => {
+      if (maps.fullscreen) {
+        maps.fullscreen.invalidateSize();
+      }
+    }, 100);
+  }
+
+  // Close fullscreen map
+  function closeFullscreen() {
+    // Nothing to do, just switch back to thumbnail view
+  }
+
+  // Invalidate map size (call when showing map)
   function refreshMap() {
-    if (map) {
-      setTimeout(() => map.invalidateSize(), 100);
+    const mapKey = currentView;
+    if (maps[mapKey]) {
+      setTimeout(() => maps[mapKey].invalidateSize(), 100);
     }
-  }
-
-  // Load and parse GPX route from Wikiloc
-  function loadGpxRoute() {
-    fetch("ruta-barraques-pedra-seca-2026.gpx")
-      .then((response) => response.text())
-      .then((gpxText) => {
-        const parser = new DOMParser();
-        const gpxDoc = parser.parseFromString(gpxText, "application/xml");
-        
-        // Extract all track points
-        const trackPoints = gpxDoc.querySelectorAll("trkpt");
-        const coords = [];
-        
-        trackPoints.forEach((pt) => {
-          const lat = parseFloat(pt.getAttribute("lat"));
-          const lng = parseFloat(pt.getAttribute("lon"));
-          if (!isNaN(lat) && !isNaN(lng)) {
-            coords.push([lat, lng]);
-          }
-        });
-        
-        if (coords.length > 0) {
-          // Remove simplified route if exists
-          if (routeLine) {
-            map.removeLayer(routeLine);
-          }
-          
-          // Draw real GPX route
-          routeLine = L.polyline(coords, {
-            color: "#2d5016",
-            weight: 4,
-            opacity: 0.8,
-            lineJoin: "round",
-          }).addTo(map);
-          
-          console.log(`GPX route loaded: ${coords.length} points`);
-        }
-      })
-      .catch((error) => {
-        console.warn("Could not load GPX route, using simplified route:", error);
-      });
   }
 
   // Public API
@@ -211,5 +271,8 @@
     highlightCurrent: highlightCurrentBarraca,
     centerOnUser: centerOnUser,
     refresh: refreshMap,
+    setCurrentView: setCurrentView,
+    openFullscreen: openFullscreen,
+    closeFullscreen: closeFullscreen,
   };
 })();

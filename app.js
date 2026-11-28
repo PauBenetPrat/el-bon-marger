@@ -18,7 +18,6 @@
     goTo: document.getElementById("screen-go-to"),
     question: document.getElementById("screen-question"),
     results: document.getElementById("screen-results"),
-    map: document.getElementById("screen-map"),
   };
 
   // ---- Utility: Show/Hide Screens ----
@@ -26,18 +25,14 @@
     Object.values(screens).forEach((s) => s.classList.remove("active"));
     screens[name].classList.add("active");
 
-    // Show floating map button only during game (not on start, results, or map itself)
-    const floatingBtn = document.getElementById("btn-floating-map");
-    if (name === "goTo" || name === "question") {
-      floatingBtn.classList.remove("hidden");
-    } else {
-      floatingBtn.classList.add("hidden");
-    }
-
-    // Initialize map when opening map screen
-    if (name === "map") {
+    // Initialize map when entering game screens
+    if (name === "goTo") {
+      GameMap.setCurrentView("goTo");
       GameMap.init();
-      GameMap.refresh();
+      GameMap.highlightCurrent(currentBarracaIndex);
+    } else if (name === "question") {
+      GameMap.setCurrentView("question");
+      GameMap.init();
       GameMap.highlightCurrent(currentBarracaIndex);
     }
   }
@@ -402,32 +397,29 @@
     showScreen("start");
   });
 
-  // ---- Map Navigation ----
-  function openMap() {
-    showScreen("map");
+  // ---- Map Expansion ----
+  function openFullscreenMap() {
+    const mapOverlay = document.getElementById("map-overlay");
+    mapOverlay.classList.add("active");
+    GameMap.openFullscreen();
   }
 
-  // "Veure mapa" button on start screen
-  document.getElementById("btn-show-map").addEventListener("click", openMap);
+  function closeFullscreenMap() {
+    const mapOverlay = document.getElementById("map-overlay");
+    mapOverlay.classList.remove("active");
+    GameMap.closeFullscreen();
+  }
 
-  // Floating map button during game
-  document.getElementById("btn-floating-map").addEventListener("click", openMap);
+  // Expand buttons on thumbnails
+  document.getElementById("btn-expand-map-go-to").addEventListener("click", openFullscreenMap);
+  document.getElementById("btn-expand-map-question").addEventListener("click", openFullscreenMap);
 
-  // "Tornar" button on map screen
-  document.getElementById("btn-map-back").addEventListener("click", () => {
-    // Return to the appropriate screen based on game state
-    if (currentBarracaIndex === 0 && answers.length === 0) {
-      showScreen("start");
-    } else if (selectedOptionIndex !== null || document.getElementById("screen-question").classList.contains("active")) {
-      showScreen("question");
-    } else {
-      showScreen("goTo");
-    }
-  });
+  // Close button on fullscreen
+  document.getElementById("btn-close-map").addEventListener("click", closeFullscreenMap);
 
-  // "Centrar en mi" button on map screen
+  // "Centrar en mi" button on fullscreen
   document.getElementById("btn-map-center").addEventListener("click", () => {
-    GameMap.centerOnUser();
+    GameMap.centerOnUser("fullscreen");
   });
 
   // ---- Init ----
