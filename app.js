@@ -305,10 +305,28 @@
   });
 
   // ---- End Game (available at any point) ----
+  const confirmEndModal = document.getElementById("confirm-end-modal");
+  
   document.querySelectorAll(".btn-end-game").forEach((btn) => {
     btn.addEventListener("click", () => {
-      showResults();
+      confirmEndModal.classList.add("active");
     });
+  });
+
+  document.getElementById("btn-confirm-end").addEventListener("click", () => {
+    confirmEndModal.classList.remove("active");
+    showResults();
+  });
+
+  document.getElementById("btn-cancel-end").addEventListener("click", () => {
+    confirmEndModal.classList.remove("active");
+  });
+
+  // Close modal when clicking outside
+  confirmEndModal.addEventListener("click", (e) => {
+    if (e.target === confirmEndModal) {
+      confirmEndModal.classList.remove("active");
+    }
   });
 
   // ---- Screen: Results ----

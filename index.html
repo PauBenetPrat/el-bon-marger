@@ -6,6 +6,7 @@
   <title>El Bon Marger</title>
   <meta name="description" content="Joc de geolocalització per descobrir les barraques de pedra en sec de La Guíxola">
   <meta name="theme-color" content="#2d5016">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%232d5016'/><path d='M25 75 Q25 35 50 25 Q75 35 75 75' fill='%238B7D6B' stroke='%236B5B4A' stroke-width='2'/><rect x='40' y='55' width='20' height='20' rx='2' fill='%234A3C2E'/><ellipse cx='50' cy='23' rx='6' ry='3' fill='%237A6B5A'/></svg>" type="image/svg+xml">
   <link rel="stylesheet" href="leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -160,6 +161,18 @@
       <button id="btn-map-center" class="btn btn-outline btn-small">📍 Centrar en mi</button>
     </div>
     <div id="map-container" class="map-container"></div>
+  </div>
+
+  <!-- Confirm end game modal -->
+  <div id="confirm-end-modal" class="modal-overlay">
+    <div class="modal-dialog">
+      <h3>Vols finalitzar el joc?</h3>
+      <p>Si finalitzes ara, es calcularà la puntuació amb el progrés actual. Estàs segur que vols acabar?</p>
+      <div class="btn-group">
+        <button id="btn-confirm-end" class="btn btn-danger-outline">Sí, finalitzar</button>
+        <button id="btn-cancel-end" class="btn btn-primary">No, continuar jugant</button>
+      </div>
+    </div>
   </div>
 
   <footer class="game-footer">

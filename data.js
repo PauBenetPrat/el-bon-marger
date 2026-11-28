@@ -1,6 +1,6 @@
 // Barraca data: 9 barraques de pedra en sec del Sector 3 - La Guíxola
 // Dades reals extretes de https://sites.google.com/view/laguixola/barraques/sector-3
-// Imatges: posa les fotos a images/XXM.jpg (ex: images/26M.jpg)
+// Imatges reals de la web de La Guíxola (Google Sites)
 
 const barraques = [
   {
@@ -17,7 +17,8 @@ const barraques = [
       "Enderroc"
     ],
     correctOption: 1,
-    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.islzdugtz1wu"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.islzdugtz1wu",
+    imageUrl: "https://sites.google.com/sitesv-images-rt/APXyLQe3gSxXI_nbZyezy1oE6-YSypwfKiRTAw3GtcjRhw_NCOkdVa_6r3wnFATSnml2POLoYismHEtup862oiJLb96s_A-2bOOORCFJthxxiDp_qyG4Uj-gpoz7KJ76Wz8KQ7dWNBagKs941vEqD2LIi0yoqBu0_OMWd-bS3iGxSRS2w4jPzXzwjirpdkcPR6s=w16383"
   },
   {
     id: "24M",
@@ -33,7 +34,8 @@ const barraques = [
       "No té coberta"
     ],
     correctOption: 0,
-    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.uex3aen3z7rf"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.uex3aen3z7rf",
+    imageUrl: "https://sites.google.com/sitesv-images-rt/APXyLQeJTXHJuyeB1J_XOcP1QUR2jyZ6pdcFOvPQnd8n2APbvE7wX36FOW1-A5G9lo8TaSioZqR8YMcaddmyaZGO5cpriaZiwHh9zKyKj7zltWRenQqjWGAt4i7y_nyQyxg-nGWC2NK7zD5Dnk-IWza2WMdWjYrcSAk46wKqfpS_Sigxfa08HWkY6fSHSPILARM=w16383"
   },
   {
     id: "16M",
@@ -49,7 +51,8 @@ const barraques = [
       "Rectangular"
     ],
     correctOption: 1,
-    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.tnc9n5yl82uo"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.tnc9n5yl82uo",
+    imageUrl: "https://sites.google.com/sitesv-images-rt/APXyLQcT9yQnZMKhCWVt5qa7R4CtXTQSOLCOZiSPN2xcWGyGy32ZCdzq1pItsi73YD9igDpMwpJpmogK57U3tAS-JzeOVddsP7UX1UZe95_fvAZPMTS2hOSQHBLRcsqssx1WtZk2WAY7AEtgG7_kGwpoeQNvfQOVGmwszqke1klPagmTL1eaNYC4575vQrka=w16383"
   },
   {
     id: "30M",
@@ -65,7 +68,8 @@ const barraques = [
       "Heures"
     ],
     correctOption: 1,
-    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.duyfg4f4yi3f"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.duyfg4f4yi3f",
+    imageUrl: "https://sites.google.com/sitesv-images-rt/APXyLQf8H0-E2sBbUwLAzYVAtbPFDlZ8W-zbu238vAYqOv9MIrWveZleBn03kyNGF2_ieQWKKNcMH48mz_45WgR2XTUcBXR-h3DVPD35McNzThpt5l1621BXDDsokuUDK-A32uUdiHjSrlBlEutYNAAF-G7CxjNMWj7sD9ZWyd6M-XIfFRpkC00TQ5ZfEYzD=w16383"
   },
   {
     id: "18M",
@@ -81,7 +85,8 @@ const barraques = [
       "Les espitlleres"
     ],
     correctOption: 0,
-    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.vai8vejsq41q"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.vai8vejsq41q",
+    imageUrl: "https://sites.google.com/sitesv-images-rt/APXyLQfPNQRusu7WzLkV-STGZhX2YnyBtbkgICFWR84QoCpjzjndl98sIdwjwcU_FKdYQAunDPfV30IWpoD2_Z99By3yHYUeyuu8XoHofVbjmFFPaTp292jF0dkG4C78OS1FHApn4kPf7FzN_rGc7mqsLfizk4Pywpe8qkltKK1EeRa0WJS8l_ufmsFD5l04=w16383"
   },
   {
     id: "68M",
@@ -97,7 +102,8 @@ const barraques = [
       "Rectangular"
     ],
     correctOption: 1,
-    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.2p233tgercxt"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.2p233tgercxt",
+    imageUrl: "https://sites.google.com/sitesv-images-rt/APXyLQdkMATGvvWCwiA2kby93r9WF92jinZcc7P_ruIGjhjYAJ0Qj4qHTThPyJWk0mtU8qtuRVHmjdXXIVQ4GN8xt1GLO9IO0suDVaK5wvDWfuC_l4f_6BoMYOBtH1QvyCsZ9Ps4TOWUfQghEQmAwczWhdBMD5YzdR3BAOlgYmsHMCOR4JmujYczSxHvmL-qPzQ6rWk=w16383"
   },
   {
     id: "45M",
@@ -113,7 +119,8 @@ const barraques = [
       "Una torre"
     ],
     correctOption: 0,
-    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.uiao7mgo80ph"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.uiao7mgo80ph",
+    imageUrl: "https://sites.google.com/sitesv-images-rt/APXyLQck_FBRlmCEp5gVXSjtvJVNEYiLU8i61sY1XqqQ-kwYXoLfKc5vjjgQvvuQcm2h98wQ5kX1CQG4v6eL0dp2qbL4_D4yg1SNikLY6EUA5P1hsb8txy2ai_9X86aSKYCCBkbI3niSCaarrsEd4VfrkYRzcBcLQfBlymlzztmajX8LJbyVGbe0m1u-dfVowEw=w16383"
   },
   {
     id: "46M",
@@ -129,7 +136,8 @@ const barraques = [
       "A l'oest"
     ],
     correctOption: 2,
-    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.k1a7md9kni6y"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.k1a7md9kni6y",
+    imageUrl: "https://sites.google.com/sitesv-images-rt/APXyLQdyIdB--z7Ksc8OaPHQa9iFYN7N_2L4G3eIw9V6-vXbia7tMIyWDvHjf0C6g45yWgj7AI1-hYicr22rdIqzGOfEC_6PmNHULsTRHEtjF9wTm3kyYY0JrQTuit6XRzZLAvTCdoqhN4Zv9fcMRlpGTtvzp8s6rjDvOqoG8Du_H_XJPhmU-7NMiZ_UgAdCe18=w16383"
   },
   {
     id: "25M",
@@ -145,6 +153,7 @@ const barraques = [
       "Enderroc"
     ],
     correctOption: 1,
-    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.z02krnlbdkzx"
+    infoUrl: "https://sites.google.com/view/laguixola/barraques/sector-3#h.z02krnlbdkzx",
+    imageUrl: "https://sites.google.com/sitesv-images-rt/APXyLQcWR_ebm38nm2zVSYVZr8iyZVR39RpDNfnmStn93yF3yZ0y3g_3hDI1D2RC9Er5DO5qdVDLSiRACzIw7S5pl6VpCvaBJklA8hZ7ObhVoCqOClXtPXn-LCE81sHKsmAZv57T2aBu35SvrMToevVOotRr4LzsYH0Ln3t3CCC1WRUnLhRQShVrVZg9aPmirKs=w16383"
   }
 ];
