@@ -1,8 +1,12 @@
-// El Bon Marger — Game Logic
-// State machine: start → go_to → validate → question → [next barraca | results]
+// Pedra a Pedra — Game Logic
+// State machine: routes → start → go_to → validate → question → [next barraca | results]
 
 (function () {
   "use strict";
+
+  // ---- Current Route & Barraques ----
+  let currentRoute = null;
+  let barraques = []; // alias of currentRoute.barraques, for map.js compat
 
   // ---- Game State ----
   let currentBarracaIndex = 0;
@@ -14,6 +18,7 @@
 
   // ---- DOM References ----
   const screens = {
+    routes: document.getElementById("screen-routes"),
     start: document.getElementById("screen-start"),
     goTo: document.getElementById("screen-go-to"),
     question: document.getElementById("screen-question"),
@@ -24,6 +29,21 @@
   function showScreen(name) {
     Object.values(screens).forEach((s) => s.classList.remove("active"));
     screens[name].classList.add("active");
+
+    // Show/hide progress bar and subtitle
+    const progressBar = document.getElementById("progress-bar");
+    const subtitle = document.getElementById("header-subtitle");
+
+    if (name === "routes") {
+      progressBar.classList.add("hidden");
+      subtitle.textContent = "Descobreix les barraques de pedra seca a peu de ruta";
+    } else if (name === "start") {
+      progressBar.classList.add("hidden");
+      subtitle.textContent = currentRoute ? currentRoute.subtitle : "";
+    } else {
+      progressBar.classList.remove("hidden");
+      subtitle.textContent = currentRoute ? currentRoute.name : "";
+    }
 
     // Initialize map when entering game screens
     if (name === "goTo") {
@@ -49,6 +69,17 @@
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
+  // ---- Utility: Build Progress Bar Dynamically ----
+  function buildProgressBar() {
+    const progressBar = document.getElementById("progress-bar");
+    progressBar.innerHTML = "";
+    for (let i = 0; i < barraques.length; i++) {
+      const step = document.createElement("div");
+      step.className = "progress-step";
+      progressBar.appendChild(step);
+    }
+  }
+
   // ---- Utility: Update Progress Bar ----
   function updateProgress() {
     const steps = document.querySelectorAll(".progress-step");
@@ -62,13 +93,105 @@
     });
   }
 
-  // ---- Screen: Start ----
+  // ---- Screen: Route List ----
+  function renderRouteList() {
+    const list = document.getElementById("routes-list");
+    list.innerHTML = "";
+
+    routes.forEach((route) => {
+      const card = document.createElement("div");
+      card.className = "card route-card";
+      card.innerHTML = `
+        <h2>${route.name}</h2>
+        <p class="route-subtitle">${route.subtitle}</p>
+        <p class="muted">${route.description}</p>
+        <p class="muted" style="margin-top: 8px;">
+          📍 ${route.barraques.length} barraques
+        </p>
+        <div class="btn-group" style="margin-top: 16px;">
+          <button class="btn btn-primary btn-route" data-route-id="${route.id}">
+            Jugar →
+          </button>
+        </div>
+      `;
+      list.appendChild(card);
+    });
+
+    // Attach click handlers
+    list.querySelectorAll(".btn-route").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const routeId = btn.dataset.routeId;
+        selectRoute(routeId);
+      });
+    });
+  }
+
+  // ---- Select a Route ----
+  function selectRoute(routeId) {
+    currentRoute = routes.find((r) => r.id === routeId);
+    if (!currentRoute) {
+      console.error("Route not found:", routeId);
+      return;
+    }
+
+    // Set global references for map.js
+    barraques = currentRoute.barraques;
+    window.barraques = barraques;
+    window.currentRoute = currentRoute;
+
+    // Reset map instances so they rebuild with new data
+    GameMap.resetAll();
+
+    // Build progress bar for this route
+    buildProgressBar();
+
+    // Populate start screen
+    document.getElementById("start-title").textContent = currentRoute.name;
+    document.getElementById("start-description").textContent = currentRoute.description;
+    document.getElementById("start-area").textContent = currentRoute.area;
+
+    const wikilocLink = document.getElementById("start-wikiloc-link");
+    if (currentRoute.wikilocUrl) {
+      wikilocLink.href = currentRoute.wikilocUrl;
+      wikilocLink.textContent = currentRoute.wikilocLabel || "Veure ruta a Wikiloc";
+      document.getElementById("start-wikiloc").classList.remove("hidden");
+    } else {
+      document.getElementById("start-wikiloc").classList.add("hidden");
+    }
+
+    // Update URL to reflect selected route
+    const url = new URL(window.location);
+    url.searchParams.set("route", currentRoute.id);
+    window.history.replaceState({}, "", url);
+
+    showScreen("start");
+  }
+
+  // ---- URL Routing: Check for ?route= param ----
+  function checkUrlRoute() {
+    const params = new URLSearchParams(window.location.search);
+    const routeId = params.get("route");
+    if (routeId) {
+      const route = routes.find((r) => r.id === routeId);
+      if (route) {
+        selectRoute(routeId);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // ---- Screen: Start → Begin Game ----
   document.getElementById("btn-start").addEventListener("click", () => {
     currentBarracaIndex = 0;
     answers = [];
     locationResults = [];
     barraquesVisited = 0;
     goToBarraca();
+  });
+
+  document.getElementById("btn-back-routes").addEventListener("click", () => {
+    showScreen("routes");
   });
 
   // ---- Screen: Go To Barraca ----
@@ -404,7 +527,7 @@
     showScreen("results");
   }
 
-  // ---- Restart ----
+  // ---- Restart (same route) ----
   document.getElementById("btn-restart").addEventListener("click", () => {
     currentBarracaIndex = 0;
     answers = [];
@@ -413,6 +536,11 @@
     currentLocationStatus = null;
     selectedOptionIndex = null;
     showScreen("start");
+  });
+
+  // ---- Go to Route List ----
+  document.getElementById("btn-go-routes").addEventListener("click", () => {
+    showScreen("routes");
   });
 
   // ---- Map Expansion ----
@@ -441,5 +569,10 @@
   });
 
   // ---- Init ----
-  showScreen("start");
+  renderRouteList();
+
+  // Check URL for direct route access (QR scan)
+  if (!checkUrlRoute()) {
+    showScreen("routes");
+  }
 })();

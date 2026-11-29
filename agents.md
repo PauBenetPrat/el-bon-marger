@@ -1,4 +1,4 @@
-# El Bon Marger — Agent Instructions
+# Pedra a Pedra — Agent Instructions
 
 ## Project Overview
 
@@ -18,7 +18,7 @@ A single-page geolocation game built with vanilla HTML, CSS, and JavaScript. No 
 index.html    — Main page, all game screens
 style.css     — All styles, mobile-first
 app.js        — Game logic, state machine, scoring
-data.js       — Barraques data (coordinates, questions, links)
+routes.js     — Route data (routes with barraques, coordinates, questions, links)
 agents.md     — This file
 spec.md       — Full specification
 ```
@@ -34,18 +34,20 @@ spec.md       — Full specification
 ## Game State Machine
 
 ```
-START → GO_TO_BARRACA → VALIDATE_LOCATION → ANSWER_QUESTION → [next barraca or END]
-                                                                              ↓
-                                                              SHOW_RESULTS → START (restart)
+ROUTES → START → GO_TO_BARRACA → VALIDATE_LOCATION → ANSWER_QUESTION → [next barraca or END]
+                                                                                           ↓
+                                                                           SHOW_RESULTS → START / ROUTES
 ```
 
 States:
-- `start` — Welcome screen, "Començar" button
+- `routes` — Main menu, list of available routes (also the landing page when no `?route=` param)
+- `start` — Route intro screen with description and "Començar" button
 - `go_to` — "Ves a la barraca N" with "He arribat" button
 - `validate` — Geolocation check, show result, option to revalidate
 - `question` — Show question, collect answer, don't reveal correctness
 - `results` — Final score and failed-question summary
 - Player can press "Finalitzar" at any point during the game
+- URL routing: `?route=routeId` goes directly to the start screen of that route (for QR codes)
 
 ## Scoring Formula
 
@@ -61,7 +63,23 @@ If location was never shared, `locationScore` is excluded and the average is com
 
 ## Data Format
 
-Each barraca in `data.js`:
+Each route in `routes.js`:
+
+```js
+{
+  id: "sector3-guixola",           // URL-friendly identifier (used in ?route=xxx)
+  name: "Sector 3 - La Guíxola",   // Display name
+  subtitle: "Barraques de Pedra Seca", // Subtitle shown in header during game
+  description: "...",              // Route description for the start screen
+  area: "...",                     // Area info / tips
+  wikilocUrl: "https://...",       // Wikiloc route link
+  wikilocLabel: "...",             // Link label
+  gpxFile: "ruta-barraques-pedra-seca-2026.gpx", // GPX file for map
+  barraques: [...]                 // Array of barraques (see below)
+}
+```
+
+Each barraca inside a route's `barraques` array:
 
 ```js
 {

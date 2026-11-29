@@ -1,5 +1,5 @@
 /* ============================================
-   El Bon Marger — Styles
+   Pedra a Pedra — Styles
    Mobile-first, high-contrast, outdoor-readable
    ============================================ */
 
@@ -125,6 +125,29 @@ body {
 .card .muted {
   color: var(--color-text-muted);
   font-size: 0.9rem;
+}
+
+/* ---- Route Cards ---- */
+
+.routes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.route-card {
+  border-left: 4px solid var(--color-accent);
+}
+
+.route-card .route-subtitle {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.route-card h2 {
+  margin-bottom: 4px;
 }
 
 /* ---- Buttons ---- */

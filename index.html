@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Bon Marger</title>
-  <meta name="description" content="Joc de geolocalització per descobrir les barraques de pedra en sec de La Guíxola">
+  <title>Pedra a Pedra</title>
+  <meta name="description" content="Joc de geolocalització per descobrir barraques de pedra seca a peu de ruta">
   <meta name="theme-color" content="#2d5016">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%232d5016'/><path d='M25 75 Q25 35 50 25 Q75 35 75 75' fill='%238B7D6B' stroke='%236B5B4A' stroke-width='2'/><rect x='40' y='55' width='20' height='20' rx='2' fill='%234A3C2E'/><ellipse cx='50' cy='23' rx='6' ry='3' fill='%237A6B5A'/></svg>" type="image/svg+xml">
   <link rel="stylesheet" href="leaflet.css">
@@ -15,41 +15,39 @@
 
     <!-- Header -->
     <header class="game-header">
-      <h1>El Bon Marger</h1>
-      <p class="subtitle">Descobreix les barraques de Pedra Seca de Guardiola</p>
+      <h1>Pedra a Pedra</h1>
+      <p class="subtitle" id="header-subtitle">Descobreix les barraques de pedra seca a peu de ruta</p>
     </header>
 
-    <!-- Progress Bar -->
-    <div class="progress-bar" id="progress-bar">
-      <div class="progress-step"></div>
-      <div class="progress-step"></div>
-      <div class="progress-step"></div>
-      <div class="progress-step"></div>
-      <div class="progress-step"></div>
-      <div class="progress-step"></div>
-      <div class="progress-step"></div>
-      <div class="progress-step"></div>
-      <div class="progress-step"></div>
+    <!-- Progress Bar (dynamic, hidden until game starts) -->
+    <div class="progress-bar hidden" id="progress-bar"></div>
+
+    <!-- Screen: Route List (main menu) -->
+    <div id="screen-routes" class="screen active">
+      <div class="card">
+        <h2>Tria una ruta</h2>
+        <p class="muted">
+          Escaneja el codi QR a l'inici d'una ruta o selecciona-la aquí sota per començar el joc.
+        </p>
+      </div>
+      <div id="routes-list" class="routes-list"></div>
     </div>
 
-    <!-- Screen: Start -->
-    <div id="screen-start" class="screen active">
+    <!-- Screen: Start (route intro) -->
+    <div id="screen-start" class="screen">
       <div class="card">
-        <h2>Benvingut/da!</h2>
-        <p>
-          "El Bon Marger" és un joc que et porta a descobrir 9 barraques de pedra en sec
-          del Sector 3 de La Guíxola. A cada barraca hauràs de verificar la teva
-          ubicació i respondre una pregunta sobre les característiques reals de cadascuna.
+        <h2 id="start-title">Benvingut/da!</h2>
+        <p id="start-description"></p>
+        <p class="muted" id="start-area"></p>
+        <p class="muted" id="start-wikiloc" style="margin-top: 8px;">
+          📍 <a id="start-wikiloc-link" href="#" target="_blank" rel="noopener" style="color: var(--color-accent); font-weight: 600;"></a>
         </p>
         <p class="muted">
           Necessitaràs activar la localització del teu dispositiu per jugar.
-          Les barraques es troben entre l'Església sud i Ca l'Esteve. Porta calçat còmode!
-        </p>
-        <p class="muted" style="margin-top: 8px;">
-          📍 <a href="https://loc.wiki/t/298069102?wa=share&og=pdIs7IoHlfc" target="_blank" rel="noopener" style="color: var(--color-accent); font-weight: 600;">Ruta Barraques Pedra Seca 2026 a Wikiloc</a>
         </p>
         <div class="btn-group" style="margin-top: 20px;">
           <button id="btn-start" class="btn btn-primary">Començar</button>
+          <button id="btn-back-routes" class="btn btn-outline btn-small">← Tria una altra ruta</button>
         </div>
       </div>
     </div>
@@ -119,7 +117,7 @@
     <div id="screen-results" class="screen">
       <div class="card">
         <h2>Enhorabona! 🎉</h2>
-        <p>Has acabat el joc d'El Bon Marger!</p>
+        <p>Has acabat la ruta!</p>
 
         <div class="score-display">
           <div class="score-number" id="score-percent">0%</div>
@@ -149,6 +147,7 @@
 
       <div class="btn-group" style="margin-top: 16px;">
         <button id="btn-restart" class="btn btn-accent">Tornar a jugar</button>
+        <button id="btn-go-routes" class="btn btn-outline">Tria una altra ruta</button>
       </div>
     </div>
 
@@ -183,7 +182,7 @@
     </div>
   </footer>
 
-  <script src="data.js"></script>
+  <script src="routes.js"></script>
   <script src="leaflet.js"></script>
   <script src="map.js"></script>
   <script src="app.js"></script>

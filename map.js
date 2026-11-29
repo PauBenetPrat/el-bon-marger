@@ -38,6 +38,19 @@
     iconAnchor: [10, 10],
   });
 
+  // Get current route's data
+  function getCurrentBarraques() {
+    return window.barraques || [];
+  }
+
+  function getCurrentGpxFile() {
+    if (window.currentRoute && window.currentRoute.gpxFile) {
+      return window.currentRoute.gpxFile;
+    }
+    // Expose currentRoute from app.js
+    return "ruta-barraques-pedra-seca-2026.gpx";
+  }
+
   // Initialize a map instance for a specific container
   function initMapForContainer(containerId, mapKey) {
     if (maps[mapKey]) return maps[mapKey];
@@ -57,8 +70,9 @@
     }).addTo(map);
 
     // Add barraca markers
+    const currentBarraques = getCurrentBarraques();
     barracaMarkersList[mapKey] = [];
-    barraques.forEach((barraca, index) => {
+    currentBarraques.forEach((barraca, index) => {
       const marker = L.marker([barraca.lat, barraca.lng], {
         icon: createBarracaIcon(index),
       }).bindPopup(`<strong>${barraca.name}</strong><br>${barraca.id}`);
@@ -67,7 +81,7 @@
     });
 
     // Draw route (will be replaced by GPX when loaded)
-    const routeCoords = barraques.map((b) => [b.lat, b.lng]);
+    const routeCoords = currentBarraques.map((b) => [b.lat, b.lng]);
     routeLines[mapKey] = L.polyline(routeCoords, {
       color: "#2d5016",
       weight: mapKey === "fullscreen" ? 4 : 2,
@@ -76,10 +90,12 @@
     }).addTo(map);
 
     // Fit map to show all barraques
-    const group = L.featureGroup(barracaMarkersList[mapKey]);
-    map.fitBounds(group.getBounds().pad(0.1));
+    if (barracaMarkersList[mapKey].length > 0) {
+      const group = L.featureGroup(barracaMarkersList[mapKey]);
+      map.fitBounds(group.getBounds().pad(0.1));
+    }
 
-    // Load GPX route
+    // Load GPX route for this route
     loadGpxRouteForMap(map, mapKey);
 
     maps[mapKey] = map;
@@ -105,7 +121,8 @@
 
   // Load GPX route for a specific map
   function loadGpxRouteForMap(map, mapKey) {
-    fetch("ruta-barraques-pedra-seca-2026.gpx")
+    const gpxFile = getCurrentGpxFile();
+    fetch(gpxFile)
       .then((response) => response.text())
       .then((gpxText) => {
         const parser = new DOMParser();
@@ -265,6 +282,30 @@
     }
   }
 
+  // Reset all map instances (call when switching routes)
+  function resetAll() {
+    // Remove all map instances
+    Object.keys(maps).forEach((key) => {
+      if (maps[key]) {
+        maps[key].remove();
+        maps[key] = null;
+      }
+    });
+
+    // Reset tracking
+    if (watchId !== null) {
+      navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+    }
+
+    // Reset state
+    userMarkers = {};
+    userAccuracyCircles = {};
+    barracaMarkersList = { goTo: [], question: [], fullscreen: [] };
+    routeLines = {};
+    isInitialized = { goTo: false, question: false };
+  }
+
   // Public API
   window.GameMap = {
     init: initMap,
@@ -274,5 +315,6 @@
     setCurrentView: setCurrentView,
     openFullscreen: openFullscreen,
     closeFullscreen: closeFullscreen,
+    resetAll: resetAll,
   };
 })();
