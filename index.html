@@ -19,8 +19,8 @@
       <p class="subtitle" id="header-subtitle">Descobreix les barraques de pedra seca a peu de ruta</p>
     </header>
 
-    <!-- Progress Bar (dynamic, hidden until game starts) -->
-    <div class="progress-bar hidden" id="progress-bar"></div>
+    <!-- Progress Bar (dynamic, hidden until game starts; steps are tappable) -->
+    <div class="progress-bar hidden" id="progress-bar" role="group" aria-label="Progrés del joc"></div>
 
     <!-- Screen: Route List (main menu) -->
     <div id="screen-routes" class="screen active">
@@ -95,6 +95,11 @@
       <div class="card">
         <img id="question-image" class="barraca-image" src="" alt="">
         <h2 id="question-title">Pregunta</h2>
+        <p id="question-revisit-hint" class="revisit-hint hidden">
+          Barraca ja completada: pots actualitzar la teva resposta. Per continuar
+          el joc on l'has deixat, toca l'indicador de la barraca actual a la
+          barra de progrés.
+        </p>
         <ul id="options-container" class="options-list"></ul>
         <div class="btn-group">
           <button id="btn-answer" class="btn btn-primary" disabled>
@@ -104,6 +109,9 @@
             Finalitzar joc
           </button>
         </div>
+        <p id="question-status" class="question-status hidden">
+          ✓ Resposta actualitzada
+        </p>
       </div>
 
       <!-- Map thumbnail -->

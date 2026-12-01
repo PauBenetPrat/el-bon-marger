@@ -102,3 +102,6 @@ Each barraca inside a route's `barraques` array:
 - GPS can fail or be denied — always handle gracefully
 - Questions are shown one at a time, answers are stored but not revealed until the end
 - "+ info" button opens the barraca's link in a new tab
+- Progress bar segments are tappable `<button>`s (44px touch target): a completed (green) segment reopens that barraca's question, the current (dark green) segment returns to the frontier, future segments are disabled
+- `currentBarracaIndex` is the game frontier (first unanswered barraca); `viewedBarracaIndex` is the barraca shown on screen. Revisits only re-render the question screen, so the frontier's go-to DOM (validation result, buttons) survives a round trip
+- Re-answering a revisited barraca upserts into `answers` by `barracaId` (never appends a duplicate); unsubmitted option selections live in `drafts` keyed by barraca id

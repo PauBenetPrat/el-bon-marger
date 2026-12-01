@@ -9,7 +9,11 @@
   let barraques = []; // alias of currentRoute.barraques, for map.js compat
 
   // ---- Game State ----
-  let currentBarracaIndex = 0;
+  let currentBarracaIndex = 0; // frontier: first barraca without a submitted answer
+  let viewedBarracaIndex = 0; // barraca whose form is on screen (may be a revisit)
+  let frontierPhase = "goTo"; // frontier's in-flow screen: "goTo" | "question"
+  let drafts = {}; // barracaId -> selected option index, not yet submitted
+  let currentScreenName = "routes";
   let answers = []; // { barracaId, selectedIndex, isCorrect }
   let locationResults = []; // { barracaId, status: 'correct' | 'incorrect' | 'not_checked' }
   let currentLocationStatus = null;
@@ -27,6 +31,7 @@
 
   // ---- Utility: Show/Hide Screens ----
   function showScreen(name) {
+    currentScreenName = name;
     Object.values(screens).forEach((s) => s.classList.remove("active"));
     screens[name].classList.add("active");
 
@@ -49,11 +54,11 @@
     if (name === "goTo") {
       GameMap.setCurrentView("goTo");
       GameMap.init();
-      GameMap.highlightCurrent(currentBarracaIndex);
+      GameMap.highlightCurrent(viewedBarracaIndex);
     } else if (name === "question") {
       GameMap.setCurrentView("question");
       GameMap.init();
-      GameMap.highlightCurrent(currentBarracaIndex);
+      GameMap.highlightCurrent(viewedBarracaIndex);
     }
   }
 
@@ -74,22 +79,37 @@
     const progressBar = document.getElementById("progress-bar");
     progressBar.innerHTML = "";
     for (let i = 0; i < barraques.length; i++) {
-      const step = document.createElement("div");
+      const step = document.createElement("button");
+      step.type = "button";
       step.className = "progress-step";
+      step.dataset.index = String(i);
       progressBar.appendChild(step);
     }
   }
 
   // ---- Utility: Update Progress Bar ----
+  // Steps before the frontier are "completed" (tappable revisits), the frontier
+  // step is "current", future steps stay locked, and all steps lock on results.
   function updateProgress() {
+    const onResults = currentScreenName === "results";
     const steps = document.querySelectorAll(".progress-step");
     steps.forEach((step, i) => {
       step.classList.remove("completed", "current");
-      if (i < currentBarracaIndex) {
+      const isCompleted = i < currentBarracaIndex;
+      const isCurrent = i === currentBarracaIndex;
+      if (isCompleted) {
         step.classList.add("completed");
-      } else if (i === currentBarracaIndex) {
+      } else if (isCurrent) {
         step.classList.add("current");
       }
+      step.disabled = onResults || i > currentBarracaIndex;
+      step.setAttribute("aria-current", isCurrent ? "step" : "false");
+      step.setAttribute(
+        "aria-label",
+        `Barraca ${i + 1} de ${barraques.length}: ${
+          isCompleted ? "completada" : isCurrent ? "actual" : "pendent"
+        }`
+      );
     });
   }
 
@@ -187,6 +207,7 @@
     answers = [];
     locationResults = [];
     barraquesVisited = 0;
+    drafts = {};
     goToBarraca();
   });
 
@@ -198,6 +219,8 @@
   function goToBarraca() {
     const barraca = barraques[currentBarracaIndex];
     barraquesVisited++;
+    viewedBarracaIndex = currentBarracaIndex;
+    frontierPhase = "goTo";
     updateProgress();
 
     // Set barraca image with fallback
@@ -363,12 +386,17 @@
   document.getElementById("btn-continue").addEventListener("click", () => {
     document.getElementById("validate-section").classList.add("hidden");
     document.getElementById("validate-buttons").classList.add("hidden");
-    showQuestion();
+    frontierPhase = "question";
+    showQuestion(currentBarracaIndex);
   });
 
   // ---- Screen: Question ----
-  function showQuestion() {
-    const barraca = barraques[currentBarracaIndex];
+  // Shows the question for the given barraca index: the frontier during normal
+  // flow, or a completed barraca revisited through the progress bar.
+  function showQuestion(barracaIndex) {
+    viewedBarracaIndex = barracaIndex;
+    const barraca = barraques[viewedBarracaIndex];
+    const isRevisit = viewedBarracaIndex < currentBarracaIndex;
 
     // Set barraca image with fallback
     const questionImage = document.getElementById("question-image");
@@ -391,8 +419,34 @@
       optionsContainer.appendChild(li);
     });
 
-    selectedOptionIndex = null;
-    document.getElementById("btn-answer").disabled = true;
+    // Restore the previous selection: unsubmitted draft first, then the
+    // submitted answer, so navigating back and forth never loses state
+    const submitted = answers.find((a) => a.barracaId === barraca.id);
+    const draftIndex = drafts[barraca.id];
+    selectedOptionIndex =
+      draftIndex !== undefined
+        ? draftIndex
+        : submitted
+          ? submitted.selectedIndex
+          : null;
+
+    if (selectedOptionIndex !== null) {
+      const selectedItem = optionsContainer.querySelector(
+        `.option-item[data-index="${selectedOptionIndex}"]`
+      );
+      if (selectedItem) selectedItem.classList.add("selected");
+      document.getElementById("btn-answer").disabled = false;
+    } else {
+      document.getElementById("btn-answer").disabled = true;
+    }
+
+    document.getElementById("btn-answer").textContent = isRevisit
+      ? "Actualitzar resposta"
+      : "Respondre";
+    document
+      .getElementById("question-revisit-hint")
+      .classList.toggle("hidden", !isRevisit);
+    document.getElementById("question-status").classList.add("hidden");
 
     showScreen("question");
   }
@@ -403,20 +457,35 @@
       item.classList.toggle("selected", parseInt(item.dataset.index) === index);
     });
     document.getElementById("btn-answer").disabled = false;
+    drafts[barraques[viewedBarracaIndex].id] = index;
   }
 
-  // Answer and proceed
+  // Answer and proceed. On the frontier this advances the game; on a revisit
+  // it replaces the stored answer instead of double-counting it.
   document.getElementById("btn-answer").addEventListener("click", () => {
     if (selectedOptionIndex === null) return;
 
-    const barraca = barraques[currentBarracaIndex];
+    const barraca = barraques[viewedBarracaIndex];
     const isCorrect = selectedOptionIndex === barraca.correctOption;
 
-    answers.push({
-      barracaId: barraca.id,
-      selectedIndex: selectedOptionIndex,
-      isCorrect: isCorrect,
-    });
+    const existing = answers.find((a) => a.barracaId === barraca.id);
+    if (existing) {
+      existing.selectedIndex = selectedOptionIndex;
+      existing.isCorrect = isCorrect;
+    } else {
+      answers.push({
+        barracaId: barraca.id,
+        selectedIndex: selectedOptionIndex,
+        isCorrect: isCorrect,
+      });
+    }
+    delete drafts[barraca.id];
+
+    if (viewedBarracaIndex !== currentBarracaIndex) {
+      // Revisit: stay on screen and confirm the update
+      document.getElementById("question-status").classList.remove("hidden");
+      return;
+    }
 
     // Move to next barraca or show results
     currentBarracaIndex++;
@@ -426,6 +495,38 @@
       goToBarraca();
     }
   });
+
+  // ---- Progress Bar Navigation ----
+  // Tap a completed step to revisit that barraca's question; tap the current
+  // step to return to the frontier. Future steps stay locked.
+  document.getElementById("progress-bar").addEventListener("click", (e) => {
+    const step = e.target.closest(".progress-step");
+    if (!step || step.disabled) return;
+
+    const index = parseInt(step.dataset.index, 10);
+    if (isNaN(index) || index < 0 || index > currentBarracaIndex) return;
+
+    if (index === currentBarracaIndex) {
+      returnToFrontier();
+      return;
+    }
+
+    showQuestion(index);
+  });
+
+  // Return to the frontier barraca, restoring its in-flow screen
+  function returnToFrontier() {
+    if (viewedBarracaIndex === currentBarracaIndex) return;
+    viewedBarracaIndex = currentBarracaIndex;
+
+    if (frontierPhase === "question") {
+      showQuestion(currentBarracaIndex);
+    } else {
+      // The go-to screen still holds the frontier's in-progress state
+      // (image, validation result, buttons) — only show it again
+      showScreen("goTo");
+    }
+  }
 
   // ---- End Game (available at any point) ----
   const confirmEndModal = document.getElementById("confirm-end-modal");
@@ -525,6 +626,8 @@
     }
 
     showScreen("results");
+    // Lock every step and show the full progress on the results screen
+    updateProgress();
   }
 
   // ---- Restart (same route) ----
@@ -533,6 +636,7 @@
     answers = [];
     locationResults = [];
     barraquesVisited = 0;
+    drafts = {};
     currentLocationStatus = null;
     selectedOptionIndex = null;
     showScreen("start");
