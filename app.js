@@ -291,7 +291,7 @@
         }
       },
       (error) => {
-        handleLocationResult("error", null, error.message);
+        handleLocationResult("error", null, error.message, error.code);
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
@@ -301,7 +301,7 @@
     requestLocation();
   });
 
-  function handleLocationResult(status, distance, errorMsg) {
+  function handleLocationResult(status, distance, errorMsg, errorCode) {
     const validateContent = document.getElementById("validate-content");
     const barraca = barraques[currentBarracaIndex];
 
@@ -339,14 +339,35 @@
       case "error":
         storedStatus = "not_checked";
         currentLocationStatus = null;
-        validateContent.innerHTML = `
-          <div class="validation-result error">
-            📍 No hem pogut verificar la teva ubicació.
-            <div class="muted" style="margin-top: 4px; font-weight: 400;">
-              ${errorMsg || "Assegura't d'activar la localització al teu dispositiu."}
+        if (errorCode === 1) {
+          // PERMISSION_DENIED — browser remembers the denial; guide the user
+          validateContent.innerHTML = `
+            <div class="validation-result error">
+              📍 Has rebutjat compartir la ubicació.
+              <div class="muted" style="margin-top: 4px; font-weight: 400;">
+                El navegador recorda aquesta decisió i no tornarà a demanar-te-la.
+                Per reactivar-la:
+              </div>
+              <ul style="margin-top: 8px; padding-left: 20px; font-weight: 400; line-height: 1.6;">
+                <li><strong>Chrome / Edge:</strong> toca la icona 🔒 a la barra d'adreces → Configuració del lloc → Ubicació → Permetre</li>
+                <li><strong>Safari (macOS):</strong> Safari → Configuració → Llocs web → Ubicació → triar aquest lloc</li>
+                <li><strong>Safari (iOS):</strong> Configuració → Safari → Ubicació → Permitir</li>
+              </ul>
+              <div class="muted" style="margin-top: 8px; font-weight: 400;">
+                Un cop activada, recarrega la pàgina i torna a començar.
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        } else {
+          validateContent.innerHTML = `
+            <div class="validation-result error">
+              📍 No hem pogut verificar la teva ubicació.
+              <div class="muted" style="margin-top: 4px; font-weight: 400;">
+                ${errorMsg || "Assegura't d'activar la localització al teu dispositiu."}
+              </div>
+            </div>
+          `;
+        }
         break;
 
       case "unsupported":
@@ -365,8 +386,13 @@
       status: storedStatus,
     });
 
-    // Show buttons
-    document.getElementById("validate-buttons").classList.remove("hidden");
+    // Show buttons (hide "Revalidate" on permission denied — it would fail again)
+    const validateButtons = document.getElementById("validate-buttons");
+    validateButtons.classList.remove("hidden");
+    document.getElementById("btn-revalidate").classList.toggle(
+      "hidden",
+      status === "error" && errorCode === 1
+    );
   }
 
   // Revalidate location
