@@ -19,6 +19,7 @@
 - Barraca name displayed
 - **"+ info"** button → opens `infoUrl` in a new tab
 - **"He arribat"** button → triggers geolocation request
+- **"Saltar aquesta barraca"** button → skips to the next barraca without recording an answer
 - **"Finalitzar"** button → ends the game immediately
 
 ### 2.3 Validate Location Screen
@@ -42,6 +43,7 @@
 - Question text displayed
 - Multiple-choice options (radio buttons or tap-to-select)
 - **"Respondre"** button → stores the answer and moves to the next barraca
+- **"Saltar aquesta barraca"** button → skips to the next barraca without recording an answer
 - **"Finalitzar"** button → ends the game
 - No feedback on correctness during the game
 
@@ -76,13 +78,15 @@ Content:
 
 ```
 answerScore     = correctAnswers / totalAnswered     (0.0 – 1.0)
-completionScore = barraquesVisited / 5                (0.0 – 1.0)
+completionScore = answeredBarraques / totalBarraques (0.0 – 1.0)
 locationScore   = correctLocations / totalLocationChecks (0.0 – 1.0)
 
 finalScore = average of available factors × 100
 ```
 
 If no location was ever verified: `finalScore = (answerScore + completionScore) / 2 × 100`
+
+A barraca only counts toward completion once its question is answered. Skipping a barraca (defer semantics) leaves it incomplete — the score can be fully recovered by going back and answering it later via its progress-bar step.
 
 ## 5. Data
 

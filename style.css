@@ -107,6 +107,17 @@ body {
   background: var(--color-success);
 }
 
+/* Skipped: hatched amber — distinct from solid green even without color */
+.progress-step.skipped::after {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-accent),
+    var(--color-accent) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
 .progress-step.current::after {
   background: var(--color-primary);
 }

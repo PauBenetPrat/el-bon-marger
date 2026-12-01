@@ -77,6 +77,9 @@
 
         <div class="btn-group" style="margin-top: 16px;">
           <button id="btn-arrived" class="btn btn-primary">He arribat</button>
+          <button id="btn-skip-go-to" class="btn btn-outline btn-small">
+            Saltar aquesta barraca
+          </button>
           <button class="btn btn-danger-outline btn-small btn-end-game">
             Finalitzar joc
           </button>
@@ -105,12 +108,15 @@
           <button id="btn-answer" class="btn btn-primary" disabled>
             Respondre
           </button>
+          <button id="btn-skip-question" class="btn btn-outline btn-small">
+            Saltar aquesta barraca
+          </button>
           <button class="btn btn-danger-outline btn-small btn-end-game">
             Finalitzar joc
           </button>
         </div>
         <p id="question-status" class="question-status hidden">
-          ✓ Resposta actualitzada
+          ✓ Resposta guardada
         </p>
       </div>
 
@@ -139,7 +145,7 @@
           </div>
           <div class="score-item">
             <div class="value" id="score-completion">0/5</div>
-            <div class="label">Barraques visitades</div>
+            <div class="label">Barraques completades</div>
           </div>
           <div class="score-item">
             <div class="value" id="score-locations">—</div>

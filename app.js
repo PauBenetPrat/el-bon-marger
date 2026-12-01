@@ -18,7 +18,6 @@
   let locationResults = []; // { barracaId, status: 'correct' | 'incorrect' | 'not_checked' }
   let currentLocationStatus = null;
   let selectedOptionIndex = null;
-  let barraquesVisited = 0;
 
   // ---- DOM References ----
   const screens = {
@@ -88,27 +87,31 @@
   }
 
   // ---- Utility: Update Progress Bar ----
-  // Steps before the frontier are "completed" (tappable revisits), the frontier
-  // step is "current", future steps stay locked, and all steps lock on results.
+  // Steps before the frontier are "completed" (answered) or "skipped" (passed
+  // without answering) — both tappable revisits; the frontier step is "current",
+  // future steps stay locked, and all steps lock on results.
   function updateProgress() {
     const onResults = currentScreenName === "results";
     const steps = document.querySelectorAll(".progress-step");
     steps.forEach((step, i) => {
-      step.classList.remove("completed", "current");
-      const isCompleted = i < currentBarracaIndex;
+      step.classList.remove("completed", "skipped", "current");
       const isCurrent = i === currentBarracaIndex;
-      if (isCompleted) {
-        step.classList.add("completed");
-      } else if (isCurrent) {
-        step.classList.add("current");
+      let statusClass = null;
+      let statusLabel = "pendent";
+      if (isCurrent) {
+        statusClass = "current";
+        statusLabel = "actual";
+      } else if (i < currentBarracaIndex) {
+        const answered = answers.some((a) => a.barracaId === barraques[i].id);
+        statusClass = answered ? "completed" : "skipped";
+        statusLabel = answered ? "completada" : "saltada";
       }
+      if (statusClass) step.classList.add(statusClass);
       step.disabled = onResults || i > currentBarracaIndex;
       step.setAttribute("aria-current", isCurrent ? "step" : "false");
       step.setAttribute(
         "aria-label",
-        `Barraca ${i + 1} de ${barraques.length}: ${
-          isCompleted ? "completada" : isCurrent ? "actual" : "pendent"
-        }`
+        `Barraca ${i + 1} de ${barraques.length}: ${statusLabel}`
       );
     });
   }
@@ -206,7 +209,6 @@
     currentBarracaIndex = 0;
     answers = [];
     locationResults = [];
-    barraquesVisited = 0;
     drafts = {};
     goToBarraca();
   });
@@ -218,7 +220,6 @@
   // ---- Screen: Go To Barraca ----
   function goToBarraca() {
     const barraca = barraques[currentBarracaIndex];
-    barraquesVisited++;
     viewedBarracaIndex = currentBarracaIndex;
     frontierPhase = "goTo";
     updateProgress();
@@ -440,12 +441,27 @@
       document.getElementById("btn-answer").disabled = true;
     }
 
-    document.getElementById("btn-answer").textContent = isRevisit
+    document.getElementById("btn-answer").textContent = submitted
       ? "Actualitzar resposta"
       : "Respondre";
+
+    const revisitHint = document.getElementById("question-revisit-hint");
+    if (!isRevisit) {
+      revisitHint.classList.add("hidden");
+    } else if (submitted) {
+      revisitHint.textContent =
+        "Barraca ja completada: pots actualitzar la teva resposta. Per continuar el joc on l'has deixat, toca l'indicador de la barraca actual a la barra de progrés.";
+      revisitHint.classList.remove("hidden");
+    } else {
+      revisitHint.textContent =
+        "Barraca saltada: encara no l'has contestat. Respon-la per comptar com a completada; per tornar al teu punt del joc, toca l'indicador de la barraca actual.";
+      revisitHint.classList.remove("hidden");
+    }
+
+    // Skipping only makes sense at the frontier (a revisit is already past it)
     document
-      .getElementById("question-revisit-hint")
-      .classList.toggle("hidden", !isRevisit);
+      .getElementById("btn-skip-question")
+      .classList.toggle("hidden", isRevisit);
     document.getElementById("question-status").classList.add("hidden");
 
     showScreen("question");
@@ -482,8 +498,10 @@
     delete drafts[barraca.id];
 
     if (viewedBarracaIndex !== currentBarracaIndex) {
-      // Revisit: stay on screen and confirm the update
+      // Revisit: stay on screen, confirm, and refresh the step (e.g. skipped
+      // flips to completed once the late answer is stored)
       document.getElementById("question-status").classList.remove("hidden");
+      updateProgress();
       return;
     }
 
@@ -495,6 +513,27 @@
       goToBarraca();
     }
   });
+
+  // ---- Skip Barraca (defer semantics) ----
+  // Skips the frontier barraca: the game advances without recording an answer,
+  // so the barraca stays incomplete (hatched amber step) until answered later.
+  function skipCurrentBarraca() {
+    if (viewedBarracaIndex !== currentBarracaIndex) return;
+
+    currentBarracaIndex++;
+    if (currentBarracaIndex >= barraques.length) {
+      showResults();
+    } else {
+      goToBarraca();
+    }
+  }
+
+  document
+    .getElementById("btn-skip-go-to")
+    .addEventListener("click", skipCurrentBarraca);
+  document
+    .getElementById("btn-skip-question")
+    .addEventListener("click", skipCurrentBarraca);
 
   // ---- Progress Bar Navigation ----
   // Tap a completed step to revisit that barraca's question; tap the current
@@ -561,7 +600,8 @@
 
     // Calculate scores
     const answerScore = totalAnswered > 0 ? correctAnswers / totalAnswered : 0;
-    const completionScore = barraquesVisited / totalBarraca;
+    // Completion counts answered barraques only: skipped ones stay incomplete
+    const completionScore = totalAnswered / totalBarraca;
 
     // Location score: only count barraca where location was actually checked
     const locationChecks = locationResults.filter(
@@ -590,7 +630,7 @@
     document.getElementById("score-answers").textContent =
       `${correctAnswers}/${totalAnswered}`;
     document.getElementById("score-completion").textContent =
-      `${barraquesVisited}/${barraques.length}`;
+      `${totalAnswered}/${totalBarraca}`;
     document.getElementById("score-locations").textContent = hasLocationData
       ? `${correctLocations}/${locationChecks.length}`
       : "—";
@@ -635,7 +675,6 @@
     currentBarracaIndex = 0;
     answers = [];
     locationResults = [];
-    barraquesVisited = 0;
     drafts = {};
     currentLocationStatus = null;
     selectedOptionIndex = null;
